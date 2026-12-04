@@ -1,0 +1,23 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const seed = fs.readFileSync('seed.json', 'utf8');
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  const ctx = await b.newContext({viewport: {width: 1360, height: 900}}); await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  const page = await ctx.newPage(); page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errs.push(m.text()); });
+  await page.addInitScript('window.__seed=' + seed + ';'); await page.addInitScript({path: 'mock.js'});
+  await page.goto(require('url').pathToFileURL(require('path').resolve('page.html')).href + '#manage'); await page.waitForTimeout(500);
+  await page.setInputFiles('#impFile', 'out/all.xlsx'); await page.waitForSelector('.diffbox', {timeout: 30000});
+  console.log('roundtrip mode update:', await page.$eval('#impUpd', e => e.checked));
+  console.log('roundtrip recog:', (await page.textContent('.steps')).replace(/\s+/g, ' ').match(/인식 결과.{0,60}/)[0]);
+  console.log('roundtrip diff:', (await page.textContent('.diffbox')).replace(/\s+/g, ' ').slice(0, 220));
+  await page.click('[data-act="imp-cancel"]');
+  await page.setInputFiles('#impFile', 'out/all_edit.xlsx'); await page.waitForSelector('.diffbox', {timeout: 30000});
+  console.log('edited diff:', (await page.textContent('.diffbox')).replace(/\s+/g, ' ').slice(0, 300));
+  await page.click('[data-act="diff-apply"]'); await page.waitForTimeout(300);
+  const db = await page.evaluate(() => JSON.parse(JSON.stringify(window.__mockdb)));
+  const flags = db.projects.p_union2605.flags; const u = Object.values(db['projects/p_union2605/chunks']).flatMap(c => c.units.map(x => Object.assign({d: c.dong}, x)));
+  const u1 = u.find(x => x.d === '101' && x.h === '1001'), u2 = u.find(x => x.d === '101' && x.h === '1002');
+  console.log('flags:', flags.map(f => f.id + ':' + f.label), '| 101-1001 o5:', u1.s.o5, '| 101-1002 f:', u2.f);
+  console.log('history first card:', (await page.textContent('.hg')).replace(/\s+/g, ' ').slice(0, 200));
+  console.log('errors', errs); await b.close();
+})();

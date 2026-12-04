@@ -1,0 +1,14 @@
+{
+  "name": "apt-options",
+  "private": true,
+  "description": "아파트 유상옵션 관리 — 빌드·테스트 도구",
+  "scripts": {
+    "pages": "python tests/split/mkm.py && python tests/t/mk13.py",
+    "build": "python pwa/build_pwa.py",
+    "serve": "python -m http.server 8099 --bind 127.0.0.1",
+    "formats": "node tests/formats/probe.js && node tests/formats/xlscmp.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

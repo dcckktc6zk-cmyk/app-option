@@ -1,0 +1,27 @@
+<html><head><meta charset="utf-8"></head><body><table border="1">
+<tr><th>동</th><th>호</th><th>타입</th><th>계약자</th><th>발코니 확장</th><th>쿡탑</th><th>시스템에어컨</th><th>현관중문</th></tr>
+<tr><td rowspan="12">101</td><td>201</td><td>84A</td><td>김민준</td><td>확장</td><td>가스쿡탑</td><td>2대</td><td>미설치</td></tr>
+<tr bgcolor="#FFFF00"><td>301</td><td>84A</td><td>박도윤</td><td>비확장</td><td>인덕션</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>401</td><td>84A</td><td>정시우</td><td>비확장</td><td>가스쿡탑</td><td>3대</td><td>설치</td></tr>
+<tr><td>501</td><td>84A</td><td>조예준</td><td>비확장</td><td>인덕션</td><td>3대</td><td>설치</td></tr>
+<tr><td>601</td><td>84A</td><td>장주원</td><td>확장</td><td>하이브리드</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>701</td><td>84A</td><td>한하준</td><td>비확장</td><td>인덕션</td><td>3대</td><td>미설치</td></tr>
+<tr><td>202</td><td>59B</td><td>이서연</td><td>비확장</td><td>인덕션</td><td>미설치</td><td>설치</td></tr>
+<tr><td>302</td><td>59B</td><td>최하은</td><td>비확장</td><td>하이브리드</td><td>2대</td><td>미설치</td></tr>
+<tr><td>402</td><td>59B</td><td>강지우</td><td>비확장</td><td>인덕션</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>502</td><td>59B</td><td>윤수아</td><td>비확장</td><td>가스쿡탑</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>602</td><td>59B</td><td>임지민</td><td>확장</td><td>인덕션</td><td>3대</td><td>미설치</td></tr>
+<tr><td>702</td><td>59B</td><td>오서윤</td><td>확장</td><td>가스쿡탑</td><td>3대</td><td>미설치</td></tr>
+<tr><td rowspan="12">102</td><td>201</td><td>84A</td><td>서지호</td><td>비확장</td><td>인덕션</td><td>미설치</td><td>설치</td></tr>
+<tr><td>301</td><td>84A</td><td>권건우</td><td>확장</td><td>하이브리드</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>401</td><td>84A</td><td>안우진</td><td>확장</td><td>하이브리드</td><td>3대</td><td>설치</td></tr>
+<tr><td>501</td><td>84A</td><td>류현우</td><td>확장</td><td>가스쿡탑</td><td>2대</td><td>미설치</td></tr>
+<tr><td>601</td><td>84A</td><td>홍선우</td><td>확장</td><td>하이브리드</td><td>3대</td><td>설치</td></tr>
+<tr bgcolor="#FFFF00"><td>701</td><td>84A</td><td>문연우</td><td>비확장</td><td>하이브리드</td><td>2대</td><td>미설치</td></tr>
+<tr><td>202</td><td>59B</td><td>신채원</td><td>확장</td><td>하이브리드</td><td>2대</td><td>설치</td></tr>
+<tr><td>302</td><td>59B</td><td>황다은</td><td>비확장</td><td>가스쿡탑</td><td>3대</td><td>설치</td></tr>
+<tr><td>402</td><td>59B</td><td>송유나</td><td>확장</td><td>인덕션</td><td>미설치</td><td>미설치</td></tr>
+<tr bgcolor="#FFFF00"><td>502</td><td>59B</td><td>전소율</td><td>확장</td><td>하이브리드</td><td>미설치</td><td>미설치</td></tr>
+<tr><td>602</td><td>59B</td><td>고예린</td><td>확장</td><td>인덕션</td><td>2대</td><td>미설치</td></tr>
+<tr><td>702</td><td>59B</td><td>양지안</td><td>비확장</td><td>인덕션</td><td>3대</td><td>설치</td></tr>
+</table></body></html>

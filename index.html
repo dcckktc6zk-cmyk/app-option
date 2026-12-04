@@ -2093,7 +2093,7 @@ function commonName(names) {
   let pre = b[0];
   for (const x of b.slice(1)) { let i = 0; while (i < pre.length && i < x.length && pre[i] === x[i]) i++; pre = pre.slice(0, i); }
   const sep = /[\s_\-–—·.,(\[{~+]+$/;
-  if (b.length > 1) { pre = pre.replace(/\d+$/, '').replace(sep, '').trim(); const w = pre.replace(/(형별\s*)?(유상\s*)?(옵션\s*)?(계약\s*내역|계약\s*현황|내역|현황|자료|파일|옵션)$/, '').replace(sep, '').trim(); if (w.length >= 2) pre = w; }   // '상인센트럴자이_옵션' → '상인센트럴자이'
+  if (b.length > 1) { pre = pre.replace(/\d+$/, '').replace(sep, '').trim(); const w = pre.replace(/(형별\s*)?(유상\s*)?(옵션\s*)?(계약\s*내역|계약\s*현황|내역|현황|자료|파일|옵션)$/, '').replace(sep, '').trim(); if (w.length >= 2) pre = w; }   // 'OO자이_옵션' → 'OO자이'
   return (pre.length >= 2 ? pre : b[0]).slice(0, 60);
 }
 function partsLabel(ps) {
@@ -3098,7 +3098,7 @@ function vHistory() {
 /* ───────── render ───────── */
 function renderHead() {
   const psel = document.getElementById('projSel'), ids = Object.keys(S.projects).sort((a, b) => nat(S.projects[a].createdAt || '', S.projects[b].createdAt || ''));
-  const pshort = n => n.length > 22 ? n.slice(0, 12).trimEnd() + '…' + n.slice(-8).trimStart() : n;   // '상인센트럴자이 조합 유상…역_260522'
+  const pshort = n => n.length > 22 ? n.slice(0, 12).trimEnd() + '…' + n.slice(-8).trimStart() : n;   // 'OO자이 조합 유상…역_260522'
   psel.innerHTML = ids.length ? ids.map(id => { const n = S.projects[id].name || '이름 없는 단지'; return `<option value="${esc(id)}"${id === S.pid ? ' selected' : ''} title="${esc(n)}">${esc(pshort(n))}</option>`; }).join('') : `<option>${S.ready ? '단지 없음' : '불러오는 중…'}</option>`;
   psel.title = S.pid && S.projects[S.pid] ? S.projects[S.pid].name || '' : '';
   const pl = document.getElementById('projL'); if (pl) pl.textContent = ids.length && S.pid && S.projects[S.pid] ? (S.projects[S.pid].name || '이름 없는 단지') : '';

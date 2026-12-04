@@ -22,7 +22,7 @@
 :root{
   --bg:#F2F4F8; --surface:#FFFFFF; --surface-2:#E9EDF3; --line:#D3DAE4; --line-2:#E4E9F0;
   --ink:#16202F; --ink-2:#4E5D76; --ink-3:#8290A6;
-  --accent:#1D4FD7; --accent-ink:#163FAE; --accent-soft:#E2EAFD; --on-accent:#FFFFFF;
+  --accent:#1D4FD7; --accent-ink:#163FAE; --accent-soft:#E2EAFD; --on-accent:#FFFFFF; --accent-rgb:29,79,215;
   --k1:#1D4FD7; --k1s:#E2EAFD; --k2:#B4510A; --k2s:#FBE8D6; --k3:#0B7566; --k3s:#D6F1EA; --k4:#6D38B8; --k4s:#ECE2FA;
   --base-bar:#C9D1DD; --danger:#B83227; --danger-soft:#FBE4E1; --ok:#0B7566;
   --shadow:0 1px 2px rgba(22,32,47,.06),0 4px 14px rgba(22,32,47,.05); --hover:rgba(29,79,215,.06);
@@ -33,7 +33,7 @@
   :root:not([data-theme="light"]){
     --bg:#0F141C; --surface:#171F2A; --surface-2:#202A38; --line:#2F3B4E; --line-2:#263141;
     --ink:#E6ECF5; --ink-2:#A5B2C6; --ink-3:#70809A;
-    --accent:#7FA3FF; --accent-ink:#B9CCFF; --accent-soft:#1B2D55; --on-accent:#0B1430;
+    --accent:#7FA3FF; --accent-ink:#B9CCFF; --accent-soft:#1B2D55; --on-accent:#0B1430; --accent-rgb:127,163,255;
     --k1:#9DB8FF; --k1s:#1B2D55; --k2:#F2A566; --k2s:#47290F; --k3:#59D0BA; --k3s:#0F3B34; --k4:#BC9CF3; --k4s:#33235A;
     --base-bar:#3A475B; --danger:#F08A80; --danger-soft:#4A1D19; --ok:#59D0BA;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); --hover:rgba(127,163,255,.09);
@@ -43,7 +43,7 @@
 :root[data-theme="dark"]{
   --bg:#0F141C; --surface:#171F2A; --surface-2:#202A38; --line:#2F3B4E; --line-2:#263141;
   --ink:#E6ECF5; --ink-2:#A5B2C6; --ink-3:#70809A;
-  --accent:#7FA3FF; --accent-ink:#B9CCFF; --accent-soft:#1B2D55; --on-accent:#0B1430;
+  --accent:#7FA3FF; --accent-ink:#B9CCFF; --accent-soft:#1B2D55; --on-accent:#0B1430; --accent-rgb:127,163,255;
   --k1:#9DB8FF; --k1s:#1B2D55; --k2:#F2A566; --k2s:#47290F; --k3:#59D0BA; --k3s:#0F3B34; --k4:#BC9CF3; --k4s:#33235A;
   --base-bar:#3A475B; --danger:#F08A80; --danger-soft:#4A1D19; --ok:#59D0BA;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); --hover:rgba(127,163,255,.09);
@@ -143,9 +143,10 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:10
 .cell.none{border-style:dashed;border-color:var(--line-2);background:transparent;cursor:default}
 .cell.k0,.cell.p0{background:var(--surface-2);color:var(--ink-2)}
 .cell.k1{background:var(--k1s);color:var(--k1);border-color:var(--k1)} .cell.k2{background:var(--k2s);color:var(--k2);border-color:var(--k2)} .cell.k3{background:var(--k3s);color:var(--k3);border-color:var(--k3)} .cell.k4{background:var(--k4s);color:var(--k4);border-color:var(--k4)}
-.cell.p1{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink)}
-.cell.p2{background:color-mix(in srgb,var(--accent) 38%,var(--surface));color:var(--ink)}
-.cell.p3{background:color-mix(in srgb,var(--accent) 64%,var(--surface));color:var(--on-accent)}
+/* 유상 1~3개: 바탕(surface) 위에 강조색을 16·38·64% 겹친 색 = color-mix(in srgb, accent N%, surface)와 같은 색. color-mix를 모르는 구형 아이폰에서도 보이게 겹치기로 씀 */
+.cell.p1{background:linear-gradient(rgba(var(--accent-rgb),.16),rgba(var(--accent-rgb),.16)) var(--surface);color:var(--ink)}
+.cell.p2{background:linear-gradient(rgba(var(--accent-rgb),.38),rgba(var(--accent-rgb),.38)) var(--surface);color:var(--ink)}
+.cell.p3{background:linear-gradient(rgba(var(--accent-rgb),.64),rgba(var(--accent-rgb),.64)) var(--surface);color:var(--on-accent)}
 .cell.p4{background:var(--accent);color:var(--on-accent)}
 .cell.na{background:repeating-linear-gradient(135deg,var(--surface),var(--surface) 4px,var(--surface-2) 4px,var(--surface-2) 5px);color:var(--ink-3)}
 .cell[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px;font-weight:600}
@@ -412,9 +413,9 @@ a.lnk{font-family:var(--font)}
 </style>
 <style id="brand">
 /* GS건설 CI · 자이 BI: 자이 딥블루 머리글, 스카이블루 강조 */
-:root{--accent:#122D43;--accent-ink:#00698A;--accent-soft:#E2F2FA;--on-accent:#FFFFFF;--hover:rgba(0,133,173,.07);--xi-deep:#122D43;--xi-sky:#4BBAE6;--xi-heritage:#0085AD;--xi-gray:#D8D4CD}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#4BBAE6;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}}
-:root[data-theme="dark"]{--accent:#4BBAE6;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}
+:root{--accent:#122D43;--accent-rgb:18,45,67;--accent-ink:#00698A;--accent-soft:#E2F2FA;--on-accent:#FFFFFF;--hover:rgba(0,133,173,.07);--xi-deep:#122D43;--xi-sky:#4BBAE6;--xi-heritage:#0085AD;--xi-gray:#D8D4CD}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#4BBAE6;--accent-rgb:75,186,230;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}}
+:root[data-theme="dark"]{--accent:#4BBAE6;--accent-rgb:75,186,230;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}
 .bar{top:0;padding-top:env(safe-area-inset-top,0px);background:var(--xi-deep);border-bottom:0;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 /* 아이폰 상태 표시줄(시간·배터리) 자리: 머리글과 같은 남색. 밝은 띠가 남아 있으면 iOS가 그 띠를 남색 머리글 위로 번지게 그려 하얀 잔상처럼 보였음 */
 body::before{background:var(--xi-deep)}
@@ -447,12 +448,12 @@ body::before{background:var(--xi-deep)}
   .tabs a[aria-current="page"]::before{content:"";position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--xi-sky)}
 }
 /* 배치도 색(유상 개수): 자이 헤리티지 블루 → 딥블루 */
-.cell.p1{background:color-mix(in srgb,#0085AD 14%,var(--surface));color:var(--ink)}
-.cell.p2{background:color-mix(in srgb,#0085AD 36%,var(--surface));color:var(--ink)}
+.cell.p1{background:linear-gradient(rgba(0,133,173,.14),rgba(0,133,173,.14)) var(--surface);color:var(--ink)}
+.cell.p2{background:linear-gradient(rgba(0,133,173,.36),rgba(0,133,173,.36)) var(--surface);color:var(--ink)}
 .cell.p3{background:#0085AD;color:#fff}
 .cell.p4{background:#122D43;color:#fff}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cell.p1{background:color-mix(in srgb,#4BBAE6 16%,var(--surface))}:root:not([data-theme="light"]) .cell.p2{background:color-mix(in srgb,#4BBAE6 34%,var(--surface))}:root:not([data-theme="light"]) .cell.p3{background:#2C88AE;color:#fff}:root:not([data-theme="light"]) .cell.p4{background:#4BBAE6;color:#06202E}}
-:root[data-theme="dark"] .cell.p1{background:color-mix(in srgb,#4BBAE6 16%,var(--surface))} :root[data-theme="dark"] .cell.p2{background:color-mix(in srgb,#4BBAE6 34%,var(--surface))} :root[data-theme="dark"] .cell.p3{background:#2C88AE;color:#fff} :root[data-theme="dark"] .cell.p4{background:#4BBAE6;color:#06202E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cell.p1{background:linear-gradient(rgba(75,186,230,.16),rgba(75,186,230,.16)) var(--surface)}:root:not([data-theme="light"]) .cell.p2{background:linear-gradient(rgba(75,186,230,.34),rgba(75,186,230,.34)) var(--surface)}:root:not([data-theme="light"]) .cell.p3{background:#2C88AE;color:#fff}:root:not([data-theme="light"]) .cell.p4{background:#4BBAE6;color:#06202E}}
+:root[data-theme="dark"] .cell.p1{background:linear-gradient(rgba(75,186,230,.16),rgba(75,186,230,.16)) var(--surface)} :root[data-theme="dark"] .cell.p2{background:linear-gradient(rgba(75,186,230,.34),rgba(75,186,230,.34)) var(--surface)} :root[data-theme="dark"] .cell.p3{background:#2C88AE;color:#fff} :root[data-theme="dark"] .cell.p4{background:#4BBAE6;color:#06202E}
 .welcome{text-align:center;padding:30px 20px 24px}
 .wl-logos{display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:14px;padding:14px 20px;box-shadow:var(--shadow);margin-bottom:18px}
 .wl-logos img{display:block;height:34px;width:auto} .wl-logos .wl-xi{height:26px}
@@ -506,6 +507,21 @@ body::before{background:var(--xi-deep)}
     set: async data => { const s = JSON.stringify(data); if (ls) { try { ls.setItem(PRE + p, s); } catch (e) { throw {code: 'quota_exceeded', message: 'storage full'}; } } put(p, JSON.parse(s)); fire(colOf(p)); },
     delete: async () => { if (ls) ls.removeItem(PRE + p); const c = cols[colOf(p)]; if (c) delete c[idOf(p)]; fire(colOf(p)); }});
   const collection = cp => ({path: cp, doc: id => doc(cp + '/' + id), onSnapshot: fn => { (subs[cp] = subs[cp] || []).push(fn); fire(cp); return () => { subs[cp] = (subs[cp] || []).filter(f => f !== fn); }; }});
+  /* 같은 기기의 다른 창(설치한 앱과 브라우저 탭 등)에서 저장한 내용을 받아 온다.
+     안 받으면 옛 내용을 들고 있던 창이 저장할 때(세대는 400개 묶음째 저장) 다른 창에서 한 수정을 덮어쓴다 */
+  if (ls) window.addEventListener('storage', e => {
+    if (e.storageArea && e.storageArea !== ls) return;
+    if (e.key == null) {   // 다른 창에서 저장소를 통째로 비움 → 다시 읽음
+      for (const cp in cols) delete cols[cp];
+      for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(PRE)) { try { put(k.slice(PRE.length), JSON.parse(ls.getItem(k))); } catch (err) {} } }
+      Object.keys(subs).forEach(fire); return;
+    }
+    if (!e.key.startsWith(PRE)) return;
+    const p = e.key.slice(PRE.length);
+    if (e.newValue == null) { const c = cols[colOf(p)]; if (c) delete c[idOf(p)]; }
+    else { try { put(p, JSON.parse(e.newValue)); } catch (err) { return; } }
+    fire(colOf(p));
+  });
   /* 파일 저장: 폰은 공유 창(파일에 저장·카톡 등), PC는 저장 위치를 고르는 창, 둘 다 안 되면 일반 다운로드 */
   const MIME = {xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', json: 'application/json', csv: 'text/csv'};
   const coarse = () => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } };
@@ -528,10 +544,13 @@ body::before{background:var(--xi-deep)}
     const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); return {status: 'saved'};
   }};
   const user = {can: async () => true, id: async () => null, profiles: async ids => { const o = {}; [].concat(ids).forEach(id => { o[id] = {id, name: '', isMe: false}; }); return o; }};
-  /* 관리 화면의 '이 기기에 저장' 칸에 쓰는 정보 */
+  /* 관리 화면의 '이 기기에 저장' 칸에 쓰는 정보.
+     usedBytes는 브라우저가 5MB 한도에 세는 크기: 사파리(아이폰·아이패드는 크롬 앱도 사파리 엔진)는 글자당 2바이트로 세어 약 250만 글자에서 막히고,
+     크롬·엣지 등은 약 500만 글자에서 막힌다(글자 수 그대로). */
+  const ua = navigator.userAgent || '', wk = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Safari\//.test(ua) && !/Chrome|Chromium|Android/.test(ua));
   const info = window.__localInfo = {
     persisted: null, about: '',
-    usedBytes: () => { let n = 0; if (ls) for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith('aptopt')) n += k.length + (ls.getItem(k) || '').length; } return n; },
+    usedBytes: () => { let n = 0; if (ls) for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith('aptopt')) n += k.length + (ls.getItem(k) || '').length; } return wk ? n * 2 : n; },
     requestPersist: async () => { try { info.persisted = await navigator.storage.persist(); } catch (e) { info.persisted = false; } return info.persisted; },
   };
   try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(v => { info.persisted = v; }); } catch (e) {}
@@ -568,7 +587,7 @@ window.__maskDefault = true;   // 폰 분실 대비: 엑셀을 가져올 때 계
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { if (window.__localInfo) window.__localInfo.persisted = v; }); } catch (e) {}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 (() => {
-  const V = '1.4.7', B = '2026-11-27';
+  const V = '1.4.9', B = '2026-12-04';
   if (window.__localInfo) window.__localInfo.about = `앱 버전 ${V} (${B}) · 현장 업무 보조용 개인 제작 도구이며, 회사 공식 시스템이 아닙니다.`;
   try { const pv = localStorage.getItem('aptopt-ver'); if (pv && pv !== V) window.__startupNote = `새 버전(${V})으로 업데이트되었습니다. 저장된 데이터는 그대로입니다.`; localStorage.setItem('aptopt-ver', V); } catch (e) {}
   window.__welcomeHTML = () => `<div class="panel welcome"><div class="wl-logos"><img src="gs-logo.png" alt="GS건설"><i></i><img class="wl-xi" src="xi-navy.png" alt="Xi"></div>
@@ -606,7 +625,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const nat = (a, b) => String(a).localeCompare(String(b), 'ko', {numeric: true});
 const clone = o => JSON.parse(JSON.stringify(o));
-const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// 같은 밀리초에 여러 개를 만들어도 겹치지 않게 이 창의 순번 + 난수 6자를 붙인다 (난수 4자만 쓸 때는 여러 동을 한 번에 가져오면 드물게 겹쳐 앞 동 묶음을 덮어썼음)
+let _idSeq = 0;
+const newId = p => p + Date.now().toString(36) + (_idSeq++ % 1296).toString(36).padStart(2, '0') + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+const newCid = () => { let c; do c = newId('c'); while (S.chunks[c]); return c; };
 const fmt = n => Number(n).toLocaleString('ko-KR');
 const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '–';
 const colLetter = i => { let s = ''; i++; while (i > 0) { s = String.fromCharCode(65 + (i - 1) % 26) + s; i = Math.floor((i - 1) / 26); } return s; };
@@ -676,6 +698,21 @@ const chLabel = (o, c) => { const s = shortName(c.name); return o.choices.filter
 const chObj = (o, cid) => o.choices.find(c => c.id === cid);
 const chName = (o, cid) => { const c = o.choices.find(c => c.id === cid); return c ? c.name : ''; };
 const sel = (u, o) => (u.s && u.s[o.id] != null) ? u.s[o.id] : null;
+/* 옵션·선택지 새 번호: 세대 값·시공 체크·연계 규칙에 남아 있는 번호까지 보고 그다음 번호를 쓴다.
+   지운 번호를 다시 쓰면 그 번호에 남은 옛 시공 체크·규칙이 새 항목에 붙는다 (예전 버전에서 지운 옵션의 체크가 남아 있는 단지도 있음) */
+const idNum = id => +String(id).replace(/\D/g, '') || 0;
+function nextOptId(m) {
+  let n = (m.options || []).reduce((x, o) => Math.max(x, idNum(o.id)), 0);
+  (m.rules || []).forEach(r => { n = Math.max(n, idNum(r.a), idNum(r.b)); });
+  units().list.forEach(u => [u.s, u.p, u.w].forEach(x => { if (x) for (const k in x) n = Math.max(n, idNum(k)); }));
+  return 'o' + (n + 1);
+}
+function nextChoiceId(o, m) {
+  let n = o.choices.reduce((x, c) => Math.max(x, idNum(c.id)), 0);
+  ((m || meta() || {}).rules || []).forEach(r => { if (r.a === o.id) n = Math.max(n, idNum(r.ac)); if (r.b === o.id) (r.bc || []).forEach(c => { n = Math.max(n, idNum(c)); }); });
+  units().list.forEach(u => { if (u.s && u.s[o.id] != null) n = Math.max(n, idNum(u.s[o.id])); if (u.p && u.p[o.id] != null) n = Math.max(n, idNum(u.p[o.id])); const w = u.w && u.w[o.id]; if (w && w.c) n = Math.max(n, idNum(w.c)); });
+  return 'c' + (n + 1);
+}
 const paidCount = u => opts().reduce((n, o) => { const c = sel(u, o); return n + (c != null && c !== baseId(o) ? 1 : 0); }, 0);
 const safeColor = c => /^#[0-9A-Fa-f]{6}$/.test(c || '') ? c : '#999999';
 const flagOf = u => u.f ? ((meta().flags || []).find(f => f.id === u.f) || null) : null;
@@ -891,7 +928,8 @@ function isDateFmt(id, custom) {
   const c = custom[id]; if (!c) return false;
   return /[yd]|mm/i.test(c.replace(/"[^"]*"/g, '').replace(/\[[^\]]*\]/g, ''));
 }
-function serialDate(v) { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v * 86400000)); return d.toISOString().slice(0, 10); }
+// 엑셀 날짜 숫자 → 'YYYY-MM-DD'. '1904 날짜 체계'로 저장된 파일(맥 엑셀 등)은 같은 날짜의 숫자가 1462일 작다
+function serialDate(v, d1904) { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(((d1904 ? 1462 : 0) + v) * 86400000)); return d.toISOString().slice(0, 10); }
 async function readXlsx(buf) {
   const zip = await unzip(buf), P = s => new DOMParser().parseFromString(s, 'application/xml'), els = (n, t) => Array.from(n.getElementsByTagNameNS('*', t));
   const wbx = await zip('xl/workbook.xml'); if (!wbx) throw new Error(await zip('xl/workbook.bin') ? '바이너리 통합 문서(.xlsb)는 읽을 수 없습니다. 엑셀에서 .xlsx로 다시 저장해 주세요.' : '엑셀 통합 문서를 찾지 못했습니다.');
@@ -909,8 +947,8 @@ async function readXlsx(buf) {
     const cx = els(st, 'cellXfs')[0];
     if (cx) xfs = Array.from(cx.children).map(x => ({date: isDateFmt(+x.getAttribute('numFmtId') || 0, custom), fill: fills[+x.getAttribute('fillId') || 0] || null}));
   }
-  const sheets = [];
-  for (const sh of els(P(wbx), 'sheet')) {
+  const sheets = [], wbDoc = P(wbx), d1904 = els(wbDoc, 'workbookPr').some(n => /^(1|true)$/i.test(n.getAttribute('date1904') || ''));
+  for (const sh of els(wbDoc, 'sheet')) {
     const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
     let tgt = rel[rid]; if (!tgt || !/worksheets\//.test(tgt)) continue;
     tgt = tgt.startsWith('/') ? tgt.slice(1) : 'xl/' + tgt;
@@ -929,7 +967,7 @@ async function readXlsx(buf) {
         if (t === 's') v = sst[+(vn && vn.textContent)] || '';
         else if (t === 'inlineStr') v = isn ? els(isn, 't').map(n => n.textContent).join('') : '';
         else if (t === 'b') v = vn && vn.textContent === '1' ? 'TRUE' : 'FALSE';
-        else if (vn) { v = vn.textContent; if (t !== 'str' && t !== 'e' && v !== '' && !isNaN(v)) { if (xf && xf.date) v = serialDate(+v); else if (/\.\d{7,}/.test(v)) v = String(+(+v).toFixed(6)); } }
+        else if (vn) { v = vn.textContent; if (t !== 'str' && t !== 'e' && v !== '' && !isNaN(v)) { if (xf && xf.date) v = serialDate(+v, d1904); else if (/\.\d{7,}/.test(v)) v = String(+(+v).toFixed(6)); } }
         arr[ci] = v;
         if (xf && xf.fill && ci < 8) fc[xf.fill] = (fc[xf.fill] || 0) + 1;
       }
@@ -1087,10 +1125,11 @@ function readXls(buf) {
   };
   const rk = q => { const x = dv.getInt32(q, true); let v; if (x & 2) v = x >> 2; else { const t = new DataView(new ArrayBuffer(8)); t.setInt32(4, x & ~3, true); v = t.getFloat64(0, true); } return x & 1 ? v / 100 : v; };
   const pal = XLS_PAL.slice(), sst = [], xfs = [], fmts = {}, infos = [];
-  let i = 1;
+  let i = 1, d1904 = false;
   for (; i < recs.length; i++) {
     const r = recs[i], o = r.o;
     if (r.t === 0x000A) { i++; break; }
+    if (r.t === 0x0022 && r.l >= 2) d1904 = u16(o) === 1;   // DATEMODE: 1이면 1904 날짜 체계
     if (r.t === 0x002F) throw new Error('암호가 걸린 .xls 파일은 읽을 수 없습니다. 엑셀에서 암호를 풀고 .xlsx로 저장해 주세요.');
     if (r.t === 0x0085) infos.push({pos: u32(o), hidden: (wb[o + 4] & 3) !== 0, dt: wb[o + 5], name: xlStr(o + 6, 1)});
     else if (r.t === 0x00FC) sst.push(...parseSST(i));
@@ -1101,7 +1140,7 @@ function readXls(buf) {
   const xf = xfs.map(x => ({date: isDateFmt(x.ifmt, fmts), fill: x.fls === 1 && x.fore < 64 && pal[x.fore] !== '#FFFFFF' ? pal[x.fore] : null}));
   const byPos = new Map(infos.map(s => [s.pos, s])), used = new Set(), sheets = [];
   let cur = null;
-  const num = (v, ix) => { const x = xf[ix]; if (x && x.date) return serialDate(v); let s = String(v); if (/\.\d{7,}/.test(s)) s = String(+v.toFixed(6)); return s; };
+  const num = (v, ix) => { const x = xf[ix]; if (x && x.date) return serialDate(v, d1904); let s = String(v); if (/\.\d{7,}/.test(s)) s = String(+v.toFixed(6)); return s; };
   const put = (rw, col, v, ix) => { const row = cur.rows[rw] || (cur.rows[rw] = []); if (v != null) row[col] = v; const x = xf[ix]; if (x && x.fill && col < 8) { const f = cur.fc[rw] || (cur.fc[rw] = {}); f[x.fill] = (f[x.fill] || 0) + 1; } };
   const finish = () => {
     const rows = cur.rows; for (let r = 0; r < rows.length; r++) { if (!rows[r]) rows[r] = []; for (let j = 0; j < rows[r].length; j++) if (rows[r][j] == null) rows[r][j] = ''; }
@@ -1155,6 +1194,116 @@ function transposeSheet(sh) {
   if (ur >= 0) { const l = idCols([rows[0][ur]]); if (l.dongho == null && l.ho == null) rows[0][ur] = '동호'; }
   return {name: sh.name, rows, merges: [], rowFill: [], hidden: sh.hidden, _transposed: true};
 }
+/* ── 층·라인 배치도형 표 (동별 옵션 정리표 등) ──
+   층이 행(35F, 34F…)이고 호 라인이 열 묶음(첫 칸 타입 + 옵션 칸들)인 표. 세대가 고른 옵션 이름이 칸에 적혀 있고, 안 고르면 빈칸이다.
+   세대마다 한 줄인 표로 풀어서 일반 표처럼 읽는다. 라인 번호는 '호수' 줄에서, 없으면 왼쪽 묶음부터 1, 2, 3…
+   두 층에 걸쳐 병합된 세대(복층)는 옵션이 적힌 층(같으면 아래층)으로 호수를 붙인다. 칸 색은 꾸밈이라 읽지 않는다. */
+const LAY_FLOOR = /^(\d{1,3})\s*(?:F|층)$/i, LAY_TYPE = /^\d{2,3}(?:\.\d+)?\s*[A-Za-z][A-Za-z0-9-]{0,4}$/, LAY_CODE = /^([가-힣A-Za-z]{1,8})\s*(\d[\s\S]*)$/;
+const LAY_ABBR = {'시스': '시스템에어컨'};
+const LAY_MSG = {read: '층 × 라인 배치도 모양의 표라서 세대마다 한 줄로 풀어 읽었습니다', ok: '‘세대수’ 줄의 라인별 세대 수와 모두 맞습니다', dup: '두 층에 걸친 세대 ', leg: '코드로 적힌 칸은 표 아래 범례를 붙여 선택지 이름을 만들었습니다'};
+function layoutSheet(sh, ext) {
+  const R = sh.rows || [], H = R.length; if (H < 6) return null;
+  const at = (r, c) => norm((R[r] || [])[c]), W = R.reduce((m, r) => Math.max(m, r ? r.length : 0), 0), key = t => t.replace(/\s/g, '');
+  // 1) 층 열: 'nF'·'n층'이 다섯 줄 이상, 한 층씩 차례로 이어지는 왼쪽 열
+  let fc = -1, F = [];
+  for (let c = 0; c < Math.min(3, W); c++) {
+    const fr = []; for (let r = 0; r < H; r++) { const m = at(r, c).match(LAY_FLOOR); if (m) fr.push({r, f: +m[1]}); }
+    if (fr.length < 5 || fr.length <= F.length || new Set(fr.map(x => x.f)).size !== fr.length) continue;
+    let ok = 0; for (let i = 1; i < fr.length; i++) if (Math.abs(fr[i].f - fr[i - 1].f) === 1 && fr[i].r - fr[i - 1].r <= 3) ok++;
+    if (ok >= (fr.length - 1) * 0.8) { fc = c; F = fr; }
+  }
+  if (fc < 0) return null;
+  const fOf = new Map(F.map(x => [x.r, x.f])), rTop = F[0].r, rBot = F[F.length - 1].r, inGrid = r => r >= rTop && r <= rBot;
+  const mg = new Map(); (sh.merges || []).forEach(m => { for (let r = m.r1; r <= m.r2; r++) for (let c = m.c1; c <= m.c2; c++) mg.set(r + ',' + c, m); });
+  // 2) 라인 묶음: 층 줄에서 타입(59A, 84AT…)이 적히는 열이 묶음의 첫 칸
+  const hit = new Map();
+  F.forEach(({r}) => { for (let c = fc + 1; c < W; c++) if (LAY_TYPE.test(at(r, c))) hit.set(c, (hit.get(c) || 0) + 1); });
+  (sh.merges || []).forEach(m => { if (m.r2 > m.r1 && !fOf.has(m.r1) && F.some(x => x.r >= m.r1 && x.r <= m.r2) && LAY_TYPE.test(at(m.r1, m.c1))) hit.set(m.c1, (hit.get(m.c1) || 0) + 1); });   // 맨 위 복층처럼 층 줄 밖에서 시작하는 병합
+  const starts = []; [...hit.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).forEach(([c]) => { if (starts.every(s => Math.abs(s - c) >= 3)) starts.push(c); });
+  starts.sort((a, b) => a - b);
+  if (!starts.length || starts.reduce((n, c) => n + hit.get(c), 0) < 5) return null;
+  const gaps = starts.slice(1).map((s, i) => s - starts[i]).sort((a, b) => a - b), wd = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+  let lastEnd = wd ? Math.min(W - 1, starts[starts.length - 1] + wd - 1) : starts[0];
+  if (!wd) F.forEach(({r}) => { for (let c = starts[0] + 1; c < W; c++) if (at(r, c)) lastEnd = Math.max(lastEnd, c); });
+  const ends = starts.map((s, i) => i < starts.length - 1 ? starts[i + 1] - 1 : lastEnd);
+  if (ends.some((e, i) => e <= starts[i])) return null;
+  const blockOf = c => starts.findIndex((s, i) => c >= s && c <= ends[i]);
+  // 3) 라인 번호: 격자 밖 '호수'·'라인' 줄(또는 격자 위에 묶음마다 번호가 하나씩 있는 줄)에서 묶음 안에 놓인 숫자
+  let lines = null;
+  for (let r = 0; r < H && !lines; r++) {
+    if (inGrid(r)) continue;
+    const L = starts.map(() => null);
+    for (let c = fc + 1; c < W; c++) { const m = at(r, c).match(/^(\d{1,2})\s*(?:호|라인)?$/), b = blockOf(c); if (m && b >= 0 && L[b] == null) L[b] = +m[1]; }
+    const got = L.filter(x => x != null); if (!got.length || new Set(got).size !== got.length) continue;
+    if (/^(호수|호|라인|호라인|라인번호|line)$/i.test(key(at(r, fc))) ? got.length >= Math.ceil(starts.length / 2) : (r < rTop && got.length === starts.length)) lines = L;
+  }
+  const lineSrc = lines ? 'row' : 'order';
+  lines = starts.map((_, i) => lines && lines[i] != null ? lines[i] : i + 1);
+  if (new Set(lines).size !== lines.length) lines = starts.map((_, i) => i + 1);
+  const dong = ((sh.name || '').match(/(\d{1,4})\s*동/) || [])[1] || (() => { for (let r = 0; r < H; r++) { if (inGrid(r)) continue; for (let c = 0; c < Math.min(W, 30); c++) { const m = at(r, c).match(/^(\d{1,4})\s*동(?![가-힣])/); if (m) return m[1]; } } return ''; })();
+  // 4) 세대: 묶음마다 층 줄을 위에서 아래로. 병합된 타입 칸은 한 세대
+  const out = [], counts = starts.map(() => 0), rowsDesc = F.map(x => x.r);
+  // 한 칸에 두 옵션을 줄바꿈으로 적은 경우('전동커튼↵북박이장'): 줄마다 따로 쓰인 옵션 이름이면 나눈다 ('인테리어↵UP'은 그대로)
+  const single = new Set(); F.forEach(({r}) => starts.forEach((s, bi) => { for (let c = s + 1; c <= ends[bi]; c++) { const v = at(r, c); if (v) single.add(v); } }));
+  const cellItems = (r, c) => { const v = at(r, c); if (!v) return []; const ls = String((R[r] || [])[c]).split(/\r?\n/).map(norm).filter(Boolean); return ls.length > 1 && ls.every(x => single.has(x) || (ext && ext.has(x))) ? ls : [v]; };
+  starts.forEach((s, bi) => {
+    const e = ends[bi], used = new Set(), optsAt = r => { const o = []; for (let c = s + 1; c <= e; c++) cellItems(r, c).forEach(v => o.push({slot: c - s, v})); return o; };
+    rowsDesc.forEach((r, i) => {
+      if (used.has(r)) return;
+      const m = mg.get(r + ',' + s); let rows = [r], type = at(r, s);
+      if (m && m.r2 > m.r1) { rows = []; for (let x = m.r1; x <= m.r2; x++) rows.push(x); type = at(m.r1, m.c1); }
+      else if (type && !optsAt(r).length && i + 1 < rowsDesc.length) { const n = rowsDesc[i + 1], nm = mg.get(n + ',' + s); if (!at(n, s) && !(nm && nm.r2 > nm.r1) && optsAt(n).length) rows = [r, n]; }   // 병합 없이 위 줄에 타입, 아래 줄에 옵션을 적은 복층
+      rows.forEach(x => used.add(x));
+      const per = rows.map(x => ({r: x, o: optsAt(x)})), items = per.flatMap(x => x.o), fl = per.filter(x => fOf.has(x.r));
+      if ((!type && !items.length) || !fl.length) return;
+      const pick = fl.slice().sort((a, b) => b.o.length - a.o.length || fOf.get(a.r) - fOf.get(b.r))[0], f = fOf.get(pick.r), isT = LAY_TYPE.test(type);
+      if (!isT && !items.length) return;   // 'CLUB'·'커뮤니티'처럼 세대가 아닌 칸
+      out.push({bi, h: String(f * 100 + lines[bi]), type: isT ? type : '', note: !isT && type ? '타입 칸: ' + type : '', items, span: fl.length > 1 ? fl.map(x => fOf.get(x.r)).sort((a, b) => b - a) : null});
+      counts[bi]++;
+    });
+  });
+  if (out.length < 5) return null;
+  // 5) 칸 글자 → 옵션. '시스 4'처럼 같은 앞말에 코드가 여러 가지 붙고 한 세대에 하나뿐이면 한 옵션(선택지 = 코드), 나머지는 글자마다 선택/미선택 옵션
+  const pre = new Map();
+  out.forEach(u => { const seen = new Set(); u.items.forEach(it => { const m = it.v.match(LAY_CODE); if (!m) return; const p = pre.get(m[1]) || {codes: new Set(), dup: false}; p.codes.add(key(m[2])); if (seen.has(m[1])) p.dup = true; seen.add(m[1]); pre.set(m[1], p); }); });
+  const coded = new Set([...pre].filter(([p, x]) => !x.dup && (x.codes.size >= 2 || LAY_ABBR[p])).map(([p]) => p));
+  const leg = new Map();   // 격자 밖 범례: '시스4' 바로 오른쪽 칸 '거,주,침1~2' (묶음마다 따로)
+  for (let r = 0; r < H; r++) { if (inGrid(r)) continue; for (let c = 0; c < W; c++) { const m = at(r, c).match(LAY_CODE); if (!m || !coded.has(m[1])) continue; let d = at(r, c + 1); const dm = d.match(LAY_CODE); if (!d || (dm && coded.has(dm[1])) || /^\d+$/.test(d)) continue; if (d.includes(',')) d = d.replace(/\s*,\s*/g, ',').replace(/\s+/g, ',');   // '거,주 침1~2' = '거,주,침1~2'
+      const k = blockOf(c) + '|' + m[1] + '|' + key(m[2]); if (!leg.has(k)) leg.set(k, d); } }
+  const nameOf = it => { const m = it.v.match(LAY_CODE), p = m && coded.has(m[1]) ? m[1] : null; return {p, m, name: p ? (LAY_ABBR[p] || p) : it.v}; };
+  const cols = new Map(); let order = 0;
+  out.forEach(u => u.items.forEach(it => { const {name} = nameOf(it), c = cols.get(name); if (!c) cols.set(name, {slot: it.slot, first: order++}); else c.slot = Math.min(c.slot, it.slot); }));
+  const names = [...cols.keys()].sort((a, b) => cols.get(a).slot - cols.get(b).slot || cols.get(a).first - cols.get(b).first);
+  if (!names.length) return null;
+  const head = ['동', '호', '타입', ...names, '비고'], rows = [head]; let legEx = '';
+  out.forEach(u => {
+    const row = [dong, u.h, u.type, ...names.map(() => ''), ''];
+    u.items.forEach(it => {
+      const {p, m, name} = nameOf(it), i = names.indexOf(name); if (i < 0) return;
+      if (!p) { row[3 + i] = '선택'; return; }
+      const code = norm(m[2]), d = leg.get(u.bi + '|' + p + '|' + key(code)) || '';
+      row[3 + i] = d ? `${code} (${d})` : code; if (d && !legEx) legEx = row[3 + i];
+    });
+    row[row.length - 1] = [u.span ? `두 층 세대 (${u.span.join('·')}층)` : '', u.note].filter(Boolean).join(' / ');
+    rows.push(row);
+  });
+  const C = {ho: 1, type: 2, memo: head.length - 1}; if (dong) C.dong = 0;
+  const note = [`${LAY_MSG.read} (${dong ? dong + '동 · ' : ''}라인 ${starts.length}개 · ${out.length}세대).`];
+  if (lineSrc === 'order') note.push('라인 번호가 적힌 줄이 없어 왼쪽 묶음부터 1, 2, 3… 라인으로 붙였습니다. 실제 호수와 맞는지 확인해 주세요.');
+  const duplex = out.filter(u => u.span);
+  if (duplex.length) note.push(`${LAY_MSG.dup}${duplex.length}개는 옵션이 적힌 층(같으면 아래층)으로 호수를 붙였습니다: ${duplex.slice(0, 3).map(u => `${dong ? dong + '동 ' : ''}${u.h}호(${u.span.join('·')}층)`).join(', ')}${duplex.length > 3 ? ' 외' : ''}. 분양 자료의 호수와 다르면 알려 주세요.`);
+  for (let r = 0; r < H; r++) {   // 표 아래 '세대수' 줄이 있으면 라인별로 대조
+    if (inGrid(r) || !/^(세대수|세대)$/.test(key(at(r, fc)))) continue;
+    const N = starts.map(() => null); for (let c = fc + 1; c < W; c++) { const b = blockOf(c); if (/^\d{1,3}$/.test(at(r, c)) && b >= 0 && N[b] == null) N[b] = +at(r, c); }
+    const cmp = N.map((n, i) => n == null ? null : [lines[i], n, counts[i]]).filter(Boolean); if (!cmp.length) break;
+    const bad = cmp.filter(x => x[1] !== x[2]);
+    note.push(bad.length ? `‘세대수’ 줄과 개수가 다른 라인이 있습니다: ${bad.map(x => `${x[0]}라인 표 ${x[1]} · 읽음 ${x[2]}`).join(', ')}` : `${LAY_MSG.ok} (${fmt(cmp.reduce((n, x) => n + x[1], 0))}세대).`);
+    break;
+  }
+  if (legEx) note.push(`${LAY_MSG.leg} (예: ${legEx}).`);
+  const noT = out.filter(u => !u.type); if (noT.length) note.push(`타입 칸이 비어 있는 세대 ${noT.length}개: ${noT.slice(0, 4).map(u => u.h).join(', ')}${noT.length > 4 ? ' 외' : ''}`);
+  return {name: sh.name, rows, merges: [], rowFill: [], hidden: sh.hidden, _lay: {dataStart: 1, cols: C, options: names.map((n, i) => ({name: n, kind: 'value', col: 3 + i}))}, _layNote: note};
+}
 
 /* ───────── structure recognition ───────── */
 const YES = new Set(['1', 'o', 'O', 'ｏ', 'Ｏ', '○', '●', '◎', '◯', '⊙', '◉', 'ㅇ', 'v', 'V', 'ｖ', 'Ｖ', '✓', '✔', '√', '☑', '■', '▣', '◆', '★', 'y', 'Y', 'TRUE', 'true', '예', '선택', '선택함', '신청', '신청함', '유', '있음']);
@@ -1165,6 +1314,8 @@ function fillMerges(sh, upto) {
   for (const m of sh.merges || []) { if (m.r1 >= out.length) continue; const v = (sh.rows[m.r1] || [])[m.c1] || ''; for (let r = m.r1; r <= Math.min(m.r2, out.length - 1); r++) for (let c = m.c1; c <= m.c2; c++) out[r][c] = v; }
   return out;
 }
+// '계약자연락처'·'계약자 주소'처럼 이름 말이 들어 있어도 이름 열이 아닌 머리글 (이름 열로 잡으면 전화번호가 계약자 이름으로 들어감)
+const NAME_NOT = /(연락처|전화|휴대|핸드폰|폰|tel|phone|mobile|주소|번호|메일|e-?mail|생년|주민|구분|코드|id$)/i;
 function idCols(row) {
   const cols = {};
   row.forEach((v, c) => {
@@ -1174,7 +1325,7 @@ function idCols(row) {
     else if (cols.dongho == null && /^(동호수|동호|동-호|동\/호|동·호|세대|세대번호|세대명|동호번호|dongho)$/i.test(t)) cols.dongho = c;
     else if (cols.floor == null && /^(층|층수|층번호|floor)$/i.test(t)) cols.floor = c;
     else if (cols.type == null && /^(형|타입|평형|형별|주택형|type|평형타입|주택타입)$/i.test(t)) cols.type = c;
-    else if (cols.name == null && /(계약자|성명|이름|고객명|소유자|입주자|조합원명|^name$)/i.test(t)) cols.name = c;
+    else if (cols.name == null && /(계약자|성명|이름|고객명|소유자|입주자|조합원명|^name$)/i.test(t) && !NAME_NOT.test(t)) cols.name = c;
     else if (cols.odate == null && /옵션.*일/.test(t)) cols.odate = c;
     else if (cols.cdate == null && /^계약일/.test(t)) cols.cdate = c;
     else if (cols.memo == null && /^(비고|메모|특이사항|참고)$/.test(t)) cols.memo = c;
@@ -1618,7 +1769,31 @@ ${digest}`;
   if (!options.length || ((cols.dong == null || cols.ho == null) && cols.dongho == null)) throw {code: 'invalid_json'};
   return {si, map: {dataStart: Math.max(0, (+j.dataStart || 1) - 1), cols, options}};
 }
-function maskName(n) { if (!n) return n; const parts = n.split(' '); const p = parts[0]; parts[0] = p.length <= 1 ? p : p[0] + '*' + (p.length > 2 ? p.slice(2) : ''); return parts.join(' '); }
+/* 계약자명 가리기: 이름 덩어리마다 가운데를 가린다 — 홍길동 → 홍*동, 이수 → 이*, 남궁길동 → 남**동.
+   공동명의(홍길동,김영희 · 홍길동/김영희 · 홍길동 김영희), 띄어 쓴 이름(홍 길동), 영문, 전화번호 꼴도 가리고,
+   '외 1명' 같은 말과 이미 가린 덩어리(*)는 그대로 둔다. 여러 번 가려도 결과가 같다(가린 이름끼리 비교하므로 중요). */
+const MASK_KEEP = /^(외|등|공동|명의|공동명의|공유|대표|법인|주식회사|유한회사)$/;
+const maskRun = r => r.length < 2 ? r : r.length === 2 ? r[0] + '*' : r[0] + '*'.repeat(r.length - 2) + r[r.length - 1];
+function maskTok(t) {
+  if (!t || t.includes('*') || MASK_KEEP.test(t)) return t;
+  const nd = (t.match(/\d/g) || []).length;
+  if (nd >= 7) { let k = nd - 4; return t.replace(/\d/g, d => k-- > 0 ? '*' : d); }   // 전화번호 꼴: 끝 네 자리만 남김
+  const m = t.match(/^([가-힣]{2,})(외\d.*)$/); if (m) return maskRun(m[1]) + m[2];   // 홍길동외1
+  if (/^[A-Za-z]+$/.test(t)) return t.length < 2 ? t : t[0] + '*'.repeat(t.length - 1);
+  return t.replace(/[가-힣]{2,}/g, maskRun);
+}
+function maskName(n) {
+  if (!n) return n;
+  const parts = String(n).split(/([\s,\/·&+()（）\[\]]+)/);
+  // 띄어 쓴 한 사람 이름(홍 길동): 한 글자 + 공백 + 한글 1~3자는 붙여서 한 이름으로 가린다
+  for (let i = 0; i + 2 < parts.length; i += 2) if (/^[가-힣]$/.test(parts[i]) && !MASK_KEEP.test(parts[i]) && /^\s+$/.test(parts[i + 1]) && /^[가-힣]{1,3}$/.test(parts[i + 2]) && !MASK_KEEP.test(parts[i + 2])) { parts[i] += parts[i + 2]; parts.splice(i + 1, 2); }
+  return parts.map((t, i) => i % 2 ? t : maskTok(t)).join('');
+}
+// 직접 입력·수정하는 이름도 단지 방식대로: 이름이 대부분 가려진 단지(또는 아직 이름이 없고 기본값이 가리기)면 가린다
+const maskNew = () => units().list.some(u => u.n) ? namesMasked() : !!window.__maskDefault;
+// v1.4.8까지의 가리기(첫 덩어리의 둘째 글자만 *). 예전에 가려 저장한 이름이 같은 사람인지 볼 때만 쓴다
+const maskOld = n => { if (!n) return n; const parts = String(n).split(' '), p = parts[0]; parts[0] = p.length <= 1 ? p : p[0] + '*' + (p.length > 2 ? p.slice(2) : ''); return parts.join(' '); };
+const sameName = (a, b) => a === b || maskName(a) === b || maskName(b) === a || maskOld(a) === b || maskOld(b) === a;
 
 /* ───────── xlsx writer (no library: stored zip + SpreadsheetML) ───────── */
 const XL = (() => {
@@ -1814,16 +1989,21 @@ async function parseImportFile(file) {
   else if (sig.startsWith('25504446') || /\.pdf$/i.test(file.name)) sheets = await readPdf(buf, file.name);
   else if (/^<|<table|<html/.test(head)) sheets = readHtmlXls(buf, file.name);
   else sheets = [readCsv(buf, file.name)];
+  const single = new Set(); sheets.forEach(sh => (sh.rows || []).forEach(row => (row || []).forEach(v => { const s = v == null ? '' : String(v); if (s && !/\n/.test(s)) single.add(norm(s)); })));   // 줄바꿈 없이 따로 쓰인 글자 (파일 전체)
+  sheets = sheets.map(sh => { try { return layoutSheet(sh, single) || sh; } catch (e) { return sh; } });   // 층 × 라인 배치도형 시트는 세대별 표로 풀어 둠
   const legend = findLegend(sheets); if (legend) sheets.forEach(sh => { if (sh.name !== legend.sheet) sh._legend = legend; });
   const imp = {file: file.name, size: file.size, mtime: file.lastModified, sheets, si: 0, mask: !!window.__maskDefault, mode: null, addOpts: true, pname: file.name.replace(/\.[^.]+$/, '').slice(0, 60), pdf: /\.pdf$/i.test(file.name)};
   let best = -1, bn = 0;   // 세대가 가장 많은 시트, 단 숨김 시트(다른 현장 자료가 남아 있는 경우가 많음)는 보이는 시트가 없을 때만
-  sheets.forEach((sh, i) => { try { const m = autoMap(sh); if (m) { const r = applyMap(sh, m); sh._auto = {m, r}; const sc = r.units.length ? r.units.length + (sh.hidden ? 0 : 1e7) : 0; if (sc > bn) { bn = sc; best = i; } } } catch (e) {} });
+  sheets.forEach((sh, i) => { try { const m = sh._lay ? clone(sh._lay) : autoMap(sh); if (m) { const r = applyMap(sh, m); if (sh._layNote) r.warn.unshift(...sh._layNote); sh._auto = {m, r}; const sc = r.units.length ? r.units.length + (sh.hidden ? 0 : 1e7) : 0; if (sc > bn) { bn = sc; best = i; } } } catch (e) {} });
   if (best < 0) sheets.forEach((sh, i) => {   // 아무 시트도 못 읽었으면 행·열이 뒤바뀐 표인지
     if (best >= 0) return;
-    try { const t = transposeSheet(sh); if (!t) return; const m = autoMap(t); if (!m) return; const r = applyMap(t, m); if (!r.units.length) return; r.warn.unshift('세대가 가로(열)로 늘어선 표로 보고, 행과 열을 바꿔서 읽었습니다.'); t._auto = {m, r}; sheets[i] = t; best = i; } catch (e) {}
+    try { const t = transposeSheet(sh); if (!t) return; const m = autoMap(t); if (!m) return; const r = applyMap(t, m); if (!r.units.length) return;
+      if (r.units.filter(u => /^(\d{1,4}|[A-Za-z]|본동)$/.test(u.d)).length < r.units.length * 0.8) return;   // 동이 '거,주,침1'처럼 나오면 범례 같은 걸 잘못 돌린 것
+      r.warn.unshift('세대가 가로(열)로 늘어선 표로 보고, 행과 열을 바꿔서 읽었습니다.'); t._auto = {m, r}; sheets[i] = t; best = i; } catch (e) {}
   });
   if (best >= 0 && imp.pdf && sheets[best]._auto.r.options.some(o => /계약\s*(미)?체결|^옵션 [A-Z]+$/.test(o.name))) { imp.si = best; imp.mm = mmFrom(sheets[best]._auto.m); imp.mm.text = ''; imp.mmOpen = true; sheets.forEach(sh => delete sh._auto); best = -2; }
   if (best >= 0) { imp.si = best; imp.res = sheets[best]._auto.r; imp.via = 'auto'; imp.mm = mmFrom(sheets[best]._auto.m); const g = sheetGroup(sheets, best); if (g.idx.length > 1) imp.autoMerge = g; }
+  if (best >= 0 && !imp.autoMerge) { const sw = similarOpts(imp.res.options); if (sw && !imp.res.warn.includes(sw)) imp.res.warn.push(sw); }   // 합칠 때는 합친 결과에서 한 번만
   else if (best === -2) imp.err = 'PDF에서 표는 읽었지만, 여러 줄로 병합된 머리글을 옵션별로 묶지 못했습니다. ' + (S.sample ? '‘Claude로 구조 분석’이나 ' : '') + '아래 ‘열 직접 지정’을 사용해 주세요.';
   else { imp.err = '표 구조를 자동으로 찾지 못했습니다. 동·호(또는 호실) 열이 있는 시트인지 확인하거나 아래 ‘열 직접 지정’을 사용해 주세요.'; imp.mm = mmFrom(null); imp.mmOpen = true; }
   return imp;
@@ -1921,9 +2101,39 @@ function partsLabel(ps) {
   ps.forEach(p => { if (!p.base) { out.push({f: p.file}); return; } const g = out.find(x => x.f === p.base && x.sh); if (g) g.sh.push(p.sheets[p.si].name); else out.push({f: p.base, sh: [p.sheets[p.si].name]}); });
   return out.map(x => x.sh ? `${x.f} (${x.sh.join(', ')})` : x.f).join(' + ');
 }
+// 배치도형 시트 여러 장을 합칠 때 시트마다 같은 안내가 되풀이되지 않게 모은다 (세대수가 안 맞는 시트 같은 예외는 그대로 남김)
+function tidyLayWarn(warn) {
+  const L = {n: 0, u: 0, ok: 0, dup: 0, ex: '', leg: ''}, keep = [], after = (w, k) => { const i = w.indexOf(k); return i < 0 ? null : w.slice(i + k.length); };
+  warn.forEach(w => {
+    let b, m;
+    if ((b = after(w, LAY_MSG.read)) != null) { L.n++; m = b.match(/([\d,]+)세대\)/); if (m) L.u += +m[1].replace(/,/g, ''); return; }
+    if (after(w, LAY_MSG.ok) != null) { L.ok++; return; }
+    if ((b = after(w, LAY_MSG.leg)) != null) { if (!L.leg) L.leg = (b.match(/\(예: (.*)\)\.$/) || [])[1] || ''; return; }
+    if ((b = after(w, LAY_MSG.dup)) != null && (m = b.match(/^(\d+)개는/))) { L.dup += +m[1]; if (!L.ex) L.ex = (b.match(/붙였습니다: (.*?)\. 분양/) || [])[1] || ''; return; }
+    keep.push(w);
+  });
+  if (L.n < 2) return {head: [], keep: warn};
+  const head = [`층 × 라인 배치도 시트 ${L.n}개를 세대마다 한 줄로 풀어 읽었습니다 (${fmt(L.u)}세대).`];
+  if (L.ok) head.push(`‘세대수’ 줄과 대조: ${L.ok === L.n ? `시트 ${L.n}개 모두 맞음` : `시트 ${L.ok}개 맞음 — 안 맞는 시트는 아래에 적었습니다`}.`);
+  if (L.dup) head.push(`${LAY_MSG.dup}${L.dup}개는 옵션이 적힌 층(같으면 아래층)으로 호수를 붙였습니다${L.ex ? ` (예: ${L.ex})` : ''}. 분양 자료의 호수와 다르면 알려 주세요.`);
+  if (L.leg) head.push(`${LAY_MSG.leg} (예: ${L.leg}).`);
+  return {head, keep};
+}
+// 원본 표기가 달라 따로 잡힌 듯한 옵션(북박이장·붇박이장, 파우더·파우더룸)은 알려만 준다. 숫자만 다른 것(침실2·침실3)은 다른 옵션으로 본다
+function similarOpts(options) {
+  const N = options.map(o => norm(o.name).replace(/\s/g, '')), out = [];
+  for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+    const a = N[i], b = N[j]; let sim = false;
+    if (a.length === b.length && a.length >= 3) { let d = 0, k = -1; for (let x = 0; x < a.length; x++) if (a[x] !== b[x]) { d++; k = x; } sim = d === 1 && /[가-힣]/.test(a[k]) && /[가-힣]/.test(b[k]); }
+    else if (Math.abs(a.length - b.length) === 1) { const [s, l] = a.length < b.length ? [a, b] : [b, a]; sim = s.length >= 2 && l.startsWith(s) && /^[룸실]$/.test(l.slice(s.length)); }
+    if (sim) out.push(options[i].name + '·' + options[j].name);
+  }
+  return out.length ? `이름이 비슷해 따로 잡힌 옵션이 있습니다: ${out.slice(0, 6).join(', ')}${out.length > 6 ? ' 외' : ''}. 원본 표기만 다른 것이면 엑셀에서 이름을 맞춘 뒤 다시 가져오면 하나로 합쳐집니다.` : '';
+}
 function remerge(imp) {
   const ok = imp.parts.filter(partOK);
   imp.res = ok.length ? mergeResults(ok) : null;
+  if (imp.res) { const T = tidyLayWarn(imp.res.warn || []), sw = similarOpts(imp.res.options); imp.res.warn = [...T.head, ...(sw ? [sw] : []), ...T.keep]; }
   if (imp.res) { const ix = ok.map(p => imp.parts.indexOf(p)), M = imp.res.merged; for (const k in M.src) M.src[k] = M.src[k].map(i => ix[i]); M.conflicts.forEach(c => { c.ai = ix[c.ai]; c.bi = ix[c.bi]; }); }   // 화면의 파일 번호로
   imp.file = partsLabel(ok);
   imp.pdf = ok.some(p => p.pdf);
@@ -1975,7 +2185,7 @@ function mergeResults(parts) {
         const old = u[f], tk = x => nk(x).replace(/^type/, '').replace(/(타입|형|type)$/, '').replace(/^0+(?=\d)/, '');
         if (old && f === 't' && tk(old) === tk(v)) return;   // 84A · 84A타입 · 084A는 같은 타입
         if (old && nk(old) !== nk(v)) {
-          if (f === 'n' && (maskName(v) === old || maskName(old) === v)) { if (old.includes('*')) { u[f] = v; u._src[f] = pi; } return; }   // 가린 이름과 원래 이름은 같은 사람
+          if (f === 'n' && sameName(v, old)) { if (old.includes('*')) { u[f] = v; u._src[f] = pi; } return; }   // 가린 이름과 원래 이름은 같은 사람
           conflicts.push({key: k, lab: name, a: old, ai: u._src[f], b: v, bi: pi});
         }
         u[f] = v; u._src[f] = pi;
@@ -2026,7 +2236,7 @@ async function runClaude() {
 }
 function putUnits(list) {
   const by = new Map(); list.forEach(u => { if (!by.has(u.d)) by.set(u.d, []); by.get(u.d).push(u); });
-  for (const [d, arr] of by) for (let i = 0; i < arr.length; i += 400) { const cid = newId('c'); S.chunks[cid] = {dong: d, units: arr.slice(i, i + 400).map(u => Object.assign(u, {_c: cid}))}; saveChunk(cid); }
+  for (const [d, arr] of by) for (let i = 0; i < arr.length; i += 400) { const cid = newCid(); S.chunks[cid] = {dong: d, units: arr.slice(i, i + 400).map(u => Object.assign(u, {_c: cid}))}; saveChunk(cid); }
 }
 async function importBackup(j, quiet) {
   if (j && j.format === 'apt-options-bundle' && Array.isArray(j.projects)) {   // 모든 단지 백업: 단지마다 차례로 복원
@@ -2036,18 +2246,32 @@ async function importBackup(j, quiet) {
     toast(`단지 ${ok.length}개 · ${fmt(nu)}세대를 백업에서 복원했습니다.`); return;
   }
   if (!j || j.format !== 'apt-options-backup' || !j.meta || !Array.isArray(j.units)) throw new Error('이 사이트에서 저장한 백업 파일이 아닙니다.');
-  let nImg = 0; const pid = newId('p');
-  if (j.images && typeof j.images === 'object' && imgStore()) {   // 백업에 든 옵션 사진부터 이 기기에 저장
-    for (const [id, r] of Object.entries(j.images)) {
-      try { if (!/^img/.test(id) || !r || !r.data) continue; const buf = await (await fetch(r.data)).arrayBuffer(), tbuf = r.thumb ? await (await fetch(r.thumb)).arrayBuffer() : buf; await imgStore().put(Object.assign({id, type: r.type || 'image/jpeg', buf, tbuf, w: r.w, h: r.h, at: new Date().toISOString()}, r.kind === 'w' ? {kind: 'w', pid} : {})); IMG.url.delete(id); IMG.turl.delete(id); nImg++; } catch (e) {}
+  let nImg = 0; const pid = newId('p'), phMap = new Map();
+  // 현장(시공) 사진은 새 번호로 복사해 이 단지 것으로 저장한다. 같은 번호로 넣으면 이 기기에 원래 단지가 있을 때 그 사진 기록(pid)을 덮어써서,
+  // 복원한 단지를 지우면 gcImages가 원래 단지의 사진까지 지운다 (시공 체크 옮기기의 wtCopyPhotos와 같은 방식)
+  const wIds = new Set(j.units.flatMap(u => Object.values((u && u.w) || {}).flatMap(w => w && Array.isArray(w.ph) ? w.ph : [])));
+  if (imgStore()) {
+    const imgs = j.images && typeof j.images === 'object' ? j.images : {};
+    for (const [id, r] of Object.entries(imgs)) {   // 옵션 사진: 여러 단지가 같은 번호를 함께 쓴다 (정리는 모든 단지 기준)
+      try { if (!/^img/.test(id) || !r || !r.data || r.kind === 'w' || wIds.has(id)) continue; const buf = await (await fetch(r.data)).arrayBuffer(), tbuf = r.thumb ? await (await fetch(r.thumb)).arrayBuffer() : buf; await imgStore().put({id, type: r.type || 'image/jpeg', buf, tbuf, w: r.w, h: r.h, at: new Date().toISOString()}); IMG.url.delete(id); IMG.turl.delete(id); nImg++; } catch (e) {}
+    }
+    for (const id of wIds) {
+      try {
+        let rec = null; const r = imgs[id];
+        if (r && r.data) { const buf = await (await fetch(r.data)).arrayBuffer(), tbuf = r.thumb ? await (await fetch(r.thumb)).arrayBuffer() : buf; rec = {type: r.type || 'image/jpeg', buf, tbuf, w: r.w, h: r.h}; }
+        else { const o = await imgStore().get(id); if (o) rec = {type: o.type, buf: o.buf, tbuf: o.tbuf, w: o.w, h: o.h}; }   // 백업에 빠진 사진은 이 기기에 있으면 복사
+        if (!rec) continue;
+        const nid = newId('img'); await imgStore().put(Object.assign(rec, {id: nid, kind: 'w', pid, at: new Date().toISOString()})); phMap.set(id, nid); nImg++;
+      } catch (e) {}
     }
   }
+  const remapW = w => { const o = {}; for (const [k, x] of Object.entries(w)) o[k] = x && Array.isArray(x.ph) ? Object.assign({}, x, {ph: x.ph.map(id => phMap.get(id) || id)}) : x; return o; };
   const now = new Date().toISOString(), m = clone(j.meta);
   m.options = Array.isArray(m.options) ? m.options : []; m.flags = Array.isArray(m.flags) ? m.flags : []; m.name = norm(m.name) || '복원한 단지'; m.createdAt = now; m.updatedAt = now;
   S.projects[pid] = m; switchProject(pid); S.chunksReady = true; S.B.sync(metaPath(pid), clone(m));
-  putUnits(j.units.filter(u => u && u.d != null && u.h != null).map(u => Object.assign({s: {}}, u, {d: String(u.d), h: String(u.h)})));
+  putUnits(j.units.filter(u => u && u.d != null && u.h != null).map(u => Object.assign({s: {}}, u, {d: String(u.d), h: String(u.h)}, u.w && typeof u.w === 'object' ? {w: remapW(u.w)} : {})));
   logAction(`백업에서 복원 · ${fmt(j.units.length)}세대`, 'import', []);
-  S.mg.imp = null; S.ver++; if (!quiet) toast(fmt(j.units.length) + '세대를 백업에서 복원했습니다.' + (nImg ? ` (옵션 사진 ${nImg}장 포함)` : '')); location.hash = '#overview'; if (S.tab !== 'overview') window.scrollTo(0, 0); S.tab = 'overview'; render(); refreshImgUsage();
+  S.mg.imp = null; S.ver++; if (!quiet) toast(fmt(j.units.length) + '세대를 백업에서 복원했습니다.' + (nImg ? ` (사진 ${nImg}장 포함)` : '')); location.hash = '#overview'; if (S.tab !== 'overview') window.scrollTo(0, 0); S.tab = 'overview'; render(); refreshImgUsage();
 }
 const bufURL = (buf, type) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(new Blob([buf], {type})); });
 // 모든 단지를 한 파일로 (홈 화면 앱을 다시 설치하거나 휴대폰을 바꿀 때 한 번에 옮기기)
@@ -2101,10 +2325,10 @@ const iosOldHTML = () => `<div class="warnbox" style="margin:0"><b>맨 위 시�
 // 이 기기 저장판: 백업한 지 14일이 넘으면 하루 한 번 알림 (만든 지 3일 안 된 단지는 제외)
 function backupReminder() {
   if (!window.__localInfo || !S.pid || !units().list.length) return '';
-  const m = meta() || {}, lb = lastBackup(S.pid), today = new Date().toISOString().slice(0, 10);
+  const m = meta() || {}, lb = lastBackup(S.pid), td = today();   // 이 기기 날짜(한국 시간) 기준으로 하루 한 번
   if (lb ? Date.now() - Date.parse(lb) < 14 * 864e5 : Date.now() - Date.parse(m.createdAt || 0) < 3 * 864e5) return '';
-  if (lsGet('aptopt-remind') === today) return '';
-  lsSet('aptopt-remind', today);
+  if (lsGet('aptopt-remind') === td) return '';
+  lsSet('aptopt-remind', td);
   return `'${m.name || '이 단지'}' 백업 파일을 ${lb ? '저장한 지 2주가 넘었습니다' : '아직 저장하지 않았습니다'}. 관리 → 이 단지 백업 파일 저장`;
 }
 function vLocalInfo() {
@@ -2201,7 +2425,7 @@ function computeDiff(res, mask, noRen) {
   });
   res.options.forEach(no => { const mp = omap[no.id]; if (mp.o) mp.nc.forEach(c => newCh.push({o: mp.o, c})); });
   const matchRate = res.options.length ? (res.options.length - newOpts.length) / res.options.length : 0;
-  const masked = !!mask || namesMasked(), changes = [], added = [], keys = new Set(); let skipped = 0, keptFlag = 0, matched = 0, cells = 0;
+  const masked = !!mask || namesMasked(), changes = [], added = [], keys = new Set(), remask = []; let skipped = 0, keptFlag = 0, matched = 0, cells = 0;
   // 행 색으로 표시된 자료: 같은 색끼리 맞춰 비교. 새 자료에 없는 색(직접 붙인 표시)은 건드리지 않음
   const fileColors = new Set(res.flagCol ? [] : (res.flags || []).map(f => colorKey(f.color))), projFlags = meta().flags || [];
   res.units.forEach(nu => {
@@ -2225,12 +2449,14 @@ function computeDiff(res, mask, noRen) {
     }
     [['t', '타입'], ['n', '계약자'], ['cd', '계약일'], ['od', '옵션계약일'], ['m', '메모']].forEach(([f, lab]) => {
       let nv = nu[f] || ''; if (!nv) return; if (f === 'n' && masked) nv = maskName(nv);
-      const ov = u[f] || ''; if (nv !== ov) items.push({kind: 'field', f, lab, from: ov, to: nv});
+      const ov = u[f] || '';
+      if (f === 'n' && masked && nv !== ov && ov && maskOld(nu[f]) === ov) { remask.push({key: k, to: nv}); return; }   // 예전 방식(v1.4.8까지)으로 가려 둔 같은 사람: 바뀐 항목이 아니라, 반영할 때 새 방식으로 다시 가리기만 (남*길동 → 남**동, 홍*동,김영희 → 홍*동,김*희)
+      if (nv !== ov) items.push({kind: 'field', f, lab, from: ov, to: nv});
     });
     if (nu.c != null && nu.c !== u.c) items.push({kind: 'field', f: 'c', lab: '옵션계약', from: cText(u.c), to: cText(nu.c), val: nu.c});
     if (items.length) changes.push({key: k, nu, items});
   });
-  return {omap, newOpts, newCh, renames, matchRate, changes, added, missing: list.filter(u => !keys.has(ukey(u))), skipped, keptFlag, masked, matched, cells};
+  return {omap, newOpts, newCh, renames, matchRate, changes, added, missing: list.filter(u => !keys.has(ukey(u))), skipped, keptFlag, masked, matched, cells, remask};
 }
 function getDiff(imp) {
   const key = S.pid + '|' + S.ver + '|' + (imp.mask ? 1 : 0) + (imp.noRen ? '|r' : '');
@@ -2282,8 +2508,7 @@ function applyDiff() {
   let nItems = 0;
   const ok = mutate(`새 자료 반영 · ${imp.file}`, (touch, items) => {
     const m = meta(), resolve = {};
-    const nextO = () => 'o' + (m.options.reduce((x, o) => Math.max(x, +String(o.id).replace(/\D/g, '') || 0), 0) + 1);
-    const nextC = o => 'c' + (o.choices.reduce((x, c) => Math.max(x, +String(c.id).replace(/\D/g, '') || 0), 0) + 1);
+    const nextO = () => nextOptId(m), nextC = o => nextChoiceId(o, m);
     // 이름만 바뀐 선택지: id(세대 값·시공 체크가 가리키는 것)는 두고 이름만 바꾼다
     (df.renames || []).forEach(r => { const o = m.options.find(x => x.id === r.oid), c = o && o.choices.find(x => x.id === r.cid); if (!c || c.name === r.to) return; items.push(['', o.name + ' 선택지 이름', c.name, r.to]); c.name = r.to; nItems++; });
     res.options.forEach(no => {
@@ -2330,7 +2555,7 @@ function applyDiff() {
     });
     df.added.forEach(nu => {
       let cid = Object.keys(S.chunks).find(k => S.chunks[k].dong === nu.d && S.chunks[k].units.length < 400);
-      if (!cid) { cid = newId('c'); touch(cid); S.chunks[cid] = {dong: nu.d, units: []}; } else touch(cid);
+      if (!cid) { cid = newCid(); touch(cid); S.chunks[cid] = {dong: nu.d, units: []}; } else touch(cid);
       const u = {d: nu.d, h: nu.h, s: {}, _c: cid};
       ['t', 'n', 'cd', 'od', 'm'].forEach(f => { if (nu[f]) u[f] = f === 'n' && masked ? maskName(nu[f]) : nu[f]; });
       if (nu.c != null) u.c = nu.c;
@@ -2340,6 +2565,7 @@ function applyDiff() {
       S.chunks[cid].units.push(u); items.push([nu.d + '-' + nu.h, '세대', '', '새로 추가']); nItems++;
     });
     if (!items.length) return false;
+    (df.remask || []).forEach(x => { const u = map.get(x.key); if (!u || u.n === x.to) return; touch(u._c); u.n = x.to; });   // 이름 가리기만 새 방식으로 (바뀐 항목으로 세지 않음. 다른 변경이 있을 때 같이 저장)
   }, {meta: true, src: 'file'});
   if (!ok) { toast('반영할 변경이 없습니다.'); return; }
   S.mg.imp = null; S.ver++;
@@ -2348,28 +2574,27 @@ function applyDiff() {
 }
 function commitImport() {
   const imp = S.mg.imp, res = imp && imp.res; if (!res || !res.units.length) return;
-  const now = new Date().toISOString(); let list = res.units.map(u => Object.assign({}, u));
+  const now = new Date().toISOString(); let list = res.units.map(u => Object.assign({}, u)), lostR = 0;
   if (imp.mask) list.forEach(u => { if (u.n) u.n = maskName(u.n); });
   if (imp.mode === 'replace' && S.pid && meta()) {
     const oldW = new Map(units().list.filter(u => u.w).map(u => [ukey(u), u.w])), oldS = new Map(units().list.map(u => [ukey(u), u.s || {}])), oldOpts = clone(meta().options || []);
     for (const cid of Object.keys(S.chunks)) { delete S.chunks[cid]; S.B.sync(chunkPath(S.pid, cid), null); }
-    S._carryW = {oldW, oldS, oldOpts};
     const m = meta(), keep = {}; (m.options || []).forEach(o => o.choices.forEach(c => { if (c.img) keep[nk(o.name) + '|' + nk(c.name)] = c.img; }));
     m.options = clone(res.options); m.options.forEach(o => o.choices.forEach(c => { const id = keep[nk(o.name) + '|' + nk(c.name)]; if (id) c.img = id; }));
+    // 옛 옵션 → 새 옵션 짝: 같은 이름 옵션끼리. 선택지는 이름으로, 이름이 바뀐 건 세대마다 맞춰 보고 같은 것으로 (앱이 읽는 방식이 바뀐 뒤 같은 파일로 교체해도 완료가 유지되게)
+    const om = {}, usedN = new Set();
+    oldOpts.forEach(o0 => {
+      const n0 = matchByName(m.options.filter(o1 => !usedN.has(o1.id)), o0.name); if (!n0) return; usedN.add(n0.id);
+      const ch = {}; o0.choices.forEach(c0 => { const c1 = matchByName(n0.choices, c0.name); if (c1) ch[c0.id] = c1.id; });
+      const pairs = []; list.forEach(nu => { const a = (oldS.get(nu.d + '-' + nu.h) || {})[o0.id], b = nu.s && nu.s[n0.id]; if (a != null && b != null) pairs.push([a, b]); });
+      relabelPairs(pairs, new Set(o0.choices.map(c => c.id).filter(id => !ch[id])), new Set(Object.values(ch))).forEach(([a, b]) => { ch[a] = b; });
+      om[o0.id] = {id: n0.id, ch, names: Object.fromEntries(o0.choices.map(c => [c.id, c.name]))};
+    });
+    // 연계 규칙도 같은 짝으로 새 번호에 옮긴다. 옵션 번호는 새 파일의 열 순서로 다시 매겨져서, 그대로 두면 사라지거나 다른 옵션을 가리킨다. 짝을 못 찾은 규칙은 지운다
+    if ((m.rules || []).length) { const kept = []; m.rules.forEach(r => { const A = om[r.a], B = om[r.b], ac = A && A.ch[r.ac], bc = B ? [...new Set((r.bc || []).map(c => B.ch[c]).filter(Boolean))] : []; if (A && B && ac && bc.length) kept.push(Object.assign({}, r, {a: A.id, ac, b: B.id, bc})); else lostR++; }); m.rules = kept; }
     m.flags = clone(res.flags); m.source = imp.file; saveMeta();
-    const cw = S._carryW; S._carryW = null;
-    if (cw && cw.oldW.size) {
-      // 같은 이름 옵션끼리 시공 체크를 옮긴다. 선택지는 이름으로, 이름이 바뀐 건 세대마다 맞춰 보고 같은 것으로 (앱이 읽는 방식이 바뀐 뒤 같은 파일로 교체해도 완료가 유지되게)
-      const om = {}, usedN = new Set();
-      cw.oldOpts.forEach(o0 => {
-        const n0 = matchByName(m.options.filter(o1 => !usedN.has(o1.id)), o0.name); if (!n0) return; usedN.add(n0.id);
-        const ch = {}; o0.choices.forEach(c0 => { const c1 = matchByName(n0.choices, c0.name); if (c1) ch[c0.id] = c1.id; });
-        const pairs = []; list.forEach(nu => { const a = (cw.oldS.get(nu.d + '-' + nu.h) || {})[o0.id], b = nu.s && nu.s[n0.id]; if (a != null && b != null) pairs.push([a, b]); });
-        relabelPairs(pairs, new Set(o0.choices.map(c => c.id).filter(id => !ch[id])), new Set(Object.values(ch))).forEach(([a, b]) => { ch[a] = b; });
-        om[o0.id] = {id: n0.id, ch, names: Object.fromEntries(o0.choices.map(c => [c.id, c.name]))};
-      });
-      list.forEach(nu => { const w0 = cw.oldW.get(nu.d + '-' + nu.h); if (!w0) return; const w1 = {}; for (const [oid, w] of Object.entries(w0)) { const mm = om[oid]; if (!mm) continue; const x = clone(w); if (x.c) { if (mm.ch[x.c]) x.c = mm.ch[x.c]; else { x.cn = mm.names[x.c] || ''; x.c = '?' + x.c; } } w1[mm.id] = x; } if (Object.keys(w1).length) nu.w = w1; });
-    }
+    // 시공 체크 옮기기. 짝을 못 찾은 완료 당시 선택은 이름을 남기고 '?' 번호로 (이미 '?'인 것은 그대로 — 이름이 지워지지 않게)
+    if (oldW.size) list.forEach(nu => { const w0 = oldW.get(nu.d + '-' + nu.h); if (!w0) return; const w1 = {}; for (const [oid, w] of Object.entries(w0)) { const mm = om[oid]; if (!mm) continue; const x = clone(w); if (x.c) { if (mm.ch[x.c]) x.c = mm.ch[x.c]; else if (!String(x.c).startsWith('?')) { x.cn = mm.names[x.c] || x.cn || ''; x.c = '?' + x.c; } } w1[mm.id] = x; } if (Object.keys(w1).length) nu.w = w1; });
     S.undo = [];
   } else {
     const pid = newId('p');
@@ -2378,7 +2603,7 @@ function commitImport() {
   }
   putUnits(list);
   logAction(`${imp.mode === 'replace' ? '파일로 전체 교체' : '파일에서 가져옴'} · ${imp.file} · ${fmt(list.length)}세대`, 'import', []);
-  S.mg.imp = null; S.ver++; toast(fmt(list.length) + '세대를 가져왔습니다.' + (imp.demo === '1' ? ' 둘러본 뒤 관리 → 「2차 변경본으로 반영」도 눌러 보세요.' : '')); location.hash = '#overview'; if (S.tab !== 'overview') window.scrollTo(0, 0); S.tab = 'overview'; render();
+  S.mg.imp = null; S.ver++; toast(fmt(list.length) + '세대를 가져왔습니다.' + (lostR ? ` 연계 규칙 ${lostR}개는 새 파일에서 옵션·선택지를 찾지 못해 지웠습니다.` : '') + (imp.demo === '1' ? ' 둘러본 뒤 관리 → 「2차 변경본으로 반영」도 눌러 보세요.' : '')); location.hash = '#overview'; if (S.tab !== 'overview') window.scrollTo(0, 0); S.tab = 'overview'; render();
 }
 
 /* ───────── views ───────── */
@@ -2463,7 +2688,7 @@ function vOverview() {
   const dim = S.ov.dim, val = S.ov.val, P = pivotData(dim, O);
   const cellOf = (n, a, attrs, k) => {
     if (!a) return `<td class="na" title="적용되지 않음"></td>`;
-    const r = n / a, txt = val === 'r' ? pct(n, a) : fmt(n), bg = n ? ` style="background:color-mix(in srgb,var(--accent) ${Math.round(6 + r * Math.min(1, a / 10) * 50)}%,var(--surface))"` : '';
+    const r = n / a, txt = val === 'r' ? pct(n, a) : fmt(n), al = Math.round(6 + r * Math.min(1, a / 10) * 50) / 100, bg = n ? ` style="background:linear-gradient(rgba(var(--accent-rgb),${al}),rgba(var(--accent-rgb),${al})) var(--surface)"` : '';
     return n ? `<td${bg}><button class="cb" data-act="drill" ${attrs} title="${k} — ${fmt(n)} / ${fmt(a)}세대 (${pct(n, a)}). 눌러서 비교 화면에서 보기">${txt}</button></td>` : `<td class="z">${txt}</td>`;
   };
   h += `<section class="panel"><div class="panel-h"><h2>유상옵션 집계표</h2><span class="hint">색이 진할수록 선택율이 높습니다 · 숫자를 누르면 그 세대들을 비교</span><div class="row sp"><div class="row" role="group" aria-label="집계 기준">${Object.keys(DIMS).map(k => `<button class="chip" data-act="ov-dim" data-v="${k}" aria-pressed="${dim === k}">${DIMS[k]}별</button>`).join('')}</div><div class="row" role="group" aria-label="표시 값"><button class="chip" data-act="ov-val" data-v="n" aria-pressed="${val === 'n'}">세대 수</button><button class="chip" data-act="ov-val" data-v="r" aria-pressed="${val === 'r'}">선택율</button></div>${S.downloads ? `<button class="btn sm" data-act="x-pivot">엑셀로 저장</button>` : ''}</div></div><div class="scroll-x" data-scroll="pivot"><table class="grid num"><thead><tr><th class="stick" rowspan="2">${DIMS[dim]}</th><th rowspan="2">세대</th>`;
@@ -2670,7 +2895,7 @@ function impOptTable(res, src) {
   const cnt = {}; res.units.forEach(u => { for (const k in u.s) { const kk = k + '|' + u.s[k]; cnt[kk] = (cnt[kk] || 0) + 1; } });
   return `<div class="scroll-x" style="max-height:260px;overflow-y:auto;border:1px solid var(--line-2);border-radius:6px"><table class="grid"><thead><tr><th class="stick">옵션 항목</th><th style="max-width:none;text-align:left">선택지 (세대 수)</th></tr></thead><tbody>${res.options.map(o => `<tr><th class="stick" style="white-space:normal;min-width:120px">${esc(o.name)}${src && src[o.id] ? `<div class="faint" style="font-weight:400;font-size:11px">파일 ${src[o.id].map(i => i + 1).join('·')}</div>` : ''}</th><td style="text-align:left">${o.choices.map(c => `<span class="pill k${kOf(o, c.id)}" style="margin:1px 2px">${esc(c.name)} ${cnt[o.id + '|' + c.id] || 0}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div>`;
 }
-const impWarnHTML = (warn, n) => warn.length ? `<ul class="muted" style="margin:0;padding-left:18px;font-size:12px">${warn.slice(0, n).map(w => `<li>${esc(w)}</li>`).join('')}${warn.length > n ? `<li>외 ${warn.length - n}건</li>` : ''}</ul>` : '';
+const impWarnHTML = (warn, n) => warn.length ? `<ul class="muted" style="margin:0;padding-left:18px;font-size:12px">${warn.slice(0, n).map(w => `<li>${esc(w)}</li>`).join('')}${warn.length > n ? `<li><details><summary>외 ${warn.length - n}건 더 보기</summary><ul style="margin:4px 0 0;padding-left:18px">${warn.slice(n).map(w => `<li>${esc(w)}</li>`).join('')}</ul></details></li>` : ''}</ul>` : '';
 // 파일 하나(또는 합치기 중인 파일 하나)의 인식 화면: 시트 · Claude 분석 · 열 직접 지정 · 인식 결과
 function impEditHTML(p, inMulti) {
   let h = `<div class="row">${inMulti ? `<button class="btn sm" data-act="imp-part-back">← 합친 결과로</button>` : ''}<span class="tag" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.file)}</span>${p.sheets.length > 1 && !p.base ? `<label class="field">시트<select id="impSheet" data-ch="imp-sheet">${p.sheets.map((s, i) => `<option value="${i}"${i === p.si ? ' selected' : ''}>${esc(s.name)}${s.hidden ? ' (숨김)' : ''}${s._auto ? ' — ' + fmt(s._auto.r.units.length) + '세대' : ''}</option>`).join('')}</select></label>` : ''}<span class="sp" style="margin-left:auto"></span>${inMulti ? '' : `<label class="btn sm img-add" id="dropMore" title="1차·2차, 동별처럼 나뉜 파일을 한 단지로 합칩니다">파일 더 합치기<input type="file" multiple accept="${IMP_ACCEPT}" data-ch="imp-more" aria-label="합칠 파일 더 선택"></label><button class="btn sm" data-act="imp-cancel">다른 파일</button>`}</div>`;
@@ -2678,8 +2903,8 @@ function impEditHTML(p, inMulti) {
   if (cand.length > 1) {
     h += `<div class="row"><button class="btn sm" data-act="imp-sh-toggle" aria-expanded="${!!p.shOpen}">${p.shOpen ? '시트 합치기 닫기' : `다른 시트도 합치기 (세대 목록 시트 ${cand.length}개)`}</button><span class="muted" style="font-size:12px;flex:1 1 220px">동·타입·옵션별로 시트가 나뉘어 있으면 골라서 한 단지로 합칩니다.</span></div>`;
     if (p.shOpen) {
-      const sel = new Set(p.shSel || []);
-      h += `<div class="oedit">${cand.map(i => `<label class="row"><input type="checkbox" id="shs${i}" data-ch="imp-shsel" value="${i}"${i === p.si || sel.has(i) ? ' checked' : ''}${i === p.si ? ' disabled' : ''}> ${esc(p.sheets[i].name)} <span class="muted num" style="font-size:12px">${fmt((i === p.si ? p.res : p.sheets[i]._auto.r).units.length)}세대</span>${p.sheets[i].hidden ? '<span class="faint" style="font-size:12px">숨김 시트</span>' : ''}${i === p.si ? '<span class="faint" style="font-size:12px">지금 시트</span>' : ''}</label>`).join('')}
+      const sel = new Set(p.shSel || []), vis = cand.filter(i => i !== p.si && !p.sheets[i].hidden), allOn = vis.length && vis.every(i => sel.has(i));
+      h += `<div class="oedit">${vis.length > 1 ? `<div class="row"><button class="btn sm" data-act="imp-sh-all">${allOn ? '모두 빼기' : `보이는 시트 모두 고르기 (${vis.length + 1}개)`}</button></div>` : ''}${cand.map(i => `<label class="row"><input type="checkbox" id="shs${i}" data-ch="imp-shsel" value="${i}"${i === p.si || sel.has(i) ? ' checked' : ''}${i === p.si ? ' disabled' : ''}> ${esc(p.sheets[i].name)} <span class="muted num" style="font-size:12px">${fmt((i === p.si ? p.res : p.sheets[i]._auto.r).units.length)}세대</span>${p.sheets[i].hidden ? '<span class="faint" style="font-size:12px">숨김 시트</span>' : ''}${i === p.si ? '<span class="faint" style="font-size:12px">지금 시트</span>' : ''}</label>`).join('')}
         <div class="row"><button class="btn sm pri" data-act="imp-sheets-merge"${sel.size ? '' : ' disabled'}>${sel.size ? `지금 시트와 함께 ${sel.size + 1}개 합치기` : '합칠 시트를 고르세요'}</button><span class="hint">‘전체’ 시트와 동별 시트를 함께 고르면 세대가 겹칩니다. 겹친 세대는 하나로 합치지만, 원본·수정본처럼 내용이 다른 시트는 함께 고르지 마세요.</span></div></div>`;
     }
   }
@@ -2820,7 +3045,7 @@ function vManage() {
   }
   return h + `</div>`;
 }
-const SRC = {edit: '세대 수정', bulk: '일괄 변경', file: '새 자료 반영', config: '옵션 설정', add: '세대 추가', del: '세대 삭제', import: '가져오기', work: '시공 체크'};
+const SRC = {edit: '세대 수정', bulk: '일괄 변경', file: '새 자료 반영', config: '옵션 설정', add: '세대 추가', del: '세대 삭제', import: '가져오기', work: '시공 체크', 'work-move': '시공 체크 옮기기'};
 function histGroups() {
   const hv = S.hv, now = Date.now(), since = hv.range === 'd1' ? new Date(new Date().setHours(0, 0, 0, 0)).getTime() : hv.range === 'd7' ? now - 7 * 864e5 : hv.range === 'd30' ? now - 30 * 864e5 : 0;
   const q = hv.q.replace(/\s/g, '').toLowerCase();
@@ -2832,7 +3057,9 @@ function histGroups() {
 function usageHTML() {
   const L = Object.values(S.logs).filter(d => !d.undone), by = (...s) => L.filter(d => s.includes(d.src));
   const nIt = ds => ds.reduce((n, d) => n + (d.items || []).filter(it => it[0]).length, 0);
-  const files = by('file'), nFile = files.filter(d => !d.part || d.part === 1).length, nChg = nIt(files), nWork = nIt(by('work')), nEdit = nIt(by('edit', 'bulk'));
+  const files = by('file'), nFile = files.filter(d => !d.part || d.part === 1).length, nChg = nIt(files), nEdit = nIt(by('edit', 'bulk'));
+  // 현장에서 직접 한 완료·재시공 표시만 센다 (옮겨 온 체크, 미시공으로 되돌림, 메모·사진만 단 기록은 빼고)
+  const nWork = by('work').reduce((n, d) => n + (d.items || []).filter(it => it[0] && (it[3] === W_TXT.done || it[3] === W_TXT.redo)).length, 0);
   if (!nFile && !nWork && !nEdit) return '';
   const U = units().list, TO = trackedOpts(); let done = 0, redo = 0;
   U.forEach(u => TO.forEach(o => { const st = wStat(u, o); if (st === 'done') done++; else if (st === 'redo') redo++; }));
@@ -2840,7 +3067,7 @@ function usageHTML() {
   const stat = (v, l) => `<div class="stat"><b class="num">${v}</b><span>${l}</span></div>`;
   let h = '';
   if (nFile) h += stat(fmt(nFile) + '회', '새 자료 반영') + stat(fmt(nChg) + '건', '대조로 찾아 반영한 변경');
-  if (nWork) h += stat(fmt(nWork) + '건', '시공 체크 기록') + stat(fmt(done) + '건', '지금 시공 완료 상태');
+  if (nWork) h += stat(fmt(nWork) + '건', '시공 완료·재시공 표시') + stat(fmt(done) + '건', '지금 시공 완료 상태');
   if (redo) h += stat(fmt(redo) + '건', '재시공 확인 필요 (자동 감지)');
   if (viol) h += stat(fmt(viol) + '세대', '연계 규칙 위반 발견');
   if (nEdit) h += stat(fmt(nEdit) + '건', '직접 수정·일괄 변경');
@@ -2893,7 +3120,7 @@ function render() {
   if (S.note) notes.push(S.note);
   if (window.__aptNote) notes.push(window.__aptNote);
   if (S.B && S.B.kind === 'mem' && S.ready) notes.push('저장소에 연결되지 않은 화면입니다. 여기서 가져오거나 수정한 내용은 페이지를 닫으면 사라집니다. Claude에 로그인한 상태로 이 페이지를 열면 저장됩니다.');
-  if (S.ready && !S._sn) { S._sn = true; const n = window.__startupNote || iosOldNote() || backupReminder(); if (n) setTimeout(() => toast(n), 900); }
+  if (S.ready && (!S.pid || S.chunksReady) && !S._sn) { S._sn = true; const n = window.__startupNote || iosOldNote() || backupReminder(); if (n) setTimeout(() => toast(n), 900); }
   document.getElementById('notice').innerHTML = notes.length ? `<div class="wrap">${notes.map(n => `<div>${esc(n)}</div>`).join('')}</div>` : '';
   setSaving();
   let h;
@@ -3179,7 +3406,7 @@ async function wtApply() {
       items.push([x.key, x.oname, '', (x.st === 'done' ? '완료' : x.st === 'redo' ? '재시공' : '메모·사진') + ' (옮겨 옴)']);
     });
     if (!n) return false;
-  }, {src: 'work'});
+  }, {src: 'work-move'});
   S.mg.wt = null;
   if (ok) { toast(`시공 체크 ${fmt(n)}건을 옮겼습니다.${lost ? ` 사진 ${fmt(lost)}장은 옮기지 못했습니다.` : ''}`, true); refreshImgUsage(); } else toast('옮길 체크가 없습니다.');
   render();
@@ -3353,6 +3580,7 @@ document.addEventListener('click', e => {
     case 'imp-mm-toggle': { const p = impNow(); p.mmOpen = !p.mmOpen; break; }
     case 'imp-manual': runManual(); break;
     case 'imp-sh-toggle': { const p = impNow(); p.shOpen = !p.shOpen; break; }
+    case 'imp-sh-all': { const p = impNow(), vis = p.sheets.map((s, i) => i).filter(i => i !== p.si && !p.sheets[i].hidden && p.sheets[i]._auto && p.sheets[i]._auto.r.units.length), sel = new Set(p.shSel || []); p.shSel = vis.every(i => sel.has(i)) ? [] : vis; break; }
     case 'imp-sheets-merge': {
       const top = S.mg.imp, p = impNow(); if (!p || !p.sheets) break;
       const idx = [...new Set([p.si, ...(p.shSel || [])])].sort((x, y) => x - y); if (idx.length < 2) break;
@@ -3427,17 +3655,23 @@ document.addEventListener('click', e => {
       const g = id => norm(document.getElementById(id).value), d = cleanNo(g('nuD'), '동'), h = cleanNo(g('nuH'), '호');
       if (!d || !h) { toast('동과 호를 입력해 주세요.'); return; }
       if (units().map.has(d + '-' + h)) { toast('이미 있는 세대입니다.'); return; }
-      const cid = Object.keys(S.chunks).find(k => S.chunks[k].dong === d && S.chunks[k].units.length < 400) || newId('c'), key = d + '-' + h;
-      mutate(`${key} 세대 추가`, (touch, items) => { touch(cid); if (!S.chunks[cid]) S.chunks[cid] = {dong: d, units: []}; const u = {d, h, s: {}, _c: cid}; if (g('nuT')) u.t = g('nuT'); if (g('nuN')) u.n = g('nuN'); S.chunks[cid].units.push(u); items.push([key, '세대', '', '추가']); }, {src: 'add'});
+      const cid = Object.keys(S.chunks).find(k => S.chunks[k].dong === d && S.chunks[k].units.length < 400) || newCid(), key = d + '-' + h;
+      mutate(`${key} 세대 추가`, (touch, items) => { touch(cid); if (!S.chunks[cid]) S.chunks[cid] = {dong: d, units: []}; const u = {d, h, s: {}, _c: cid}; if (g('nuT')) u.t = g('nuT'); if (g('nuN')) u.n = maskNew() ? maskName(g('nuN')) : g('nuN'); S.chunks[cid].units.push(u); items.push([key, '세대', '', '추가']); }, {src: 'add'});
       S.uv.dong = d; S.uv.key = d + '-' + h; S.uv.edit = true; location.hash = '#units'; if (S.tab !== 'units') window.scrollTo(0, 0); S.tab = 'units'; toast('세대를 추가했습니다. 옵션을 선택해 주세요.'); break;
     }
-    case 'opt-add': mutate('옵션 추가', (touch, items) => { const m = meta(), n = m.options.reduce((x, o) => Math.max(x, +String(o.id).replace(/\D/g, '') || 0), 0) + 1; m.options.push({id: 'o' + n, name: '새 옵션', choices: [{id: 'c1', name: '기본형', b: 1}, {id: 'c2', name: '선택형'}]}); items.push(['', '옵션', '', '새 옵션 추가']); }, {meta: true, src: 'config'}); break;
-    case 'opt-up': case 'opt-down': { const m = meta(), i = m.options.findIndex(o => o.id === t.dataset.o), j = i + (a === 'opt-up' ? -1 : 1); if (i >= 0 && j >= 0 && j < m.options.length) { [m.options[i], m.options[j]] = [m.options[j], m.options[i]]; saveMeta(); } break; }
+    case 'opt-add': mutate('옵션 추가', (touch, items) => { const m = meta(); m.options.push({id: nextOptId(m), name: '새 옵션', choices: [{id: 'c1', name: '기본형', b: 1}, {id: 'c2', name: '선택형'}]}); items.push(['', '옵션', '', '새 옵션 추가']); }, {meta: true, src: 'config'}); break;
+    case 'opt-up': case 'opt-down': { const m = meta(), i = m.options.findIndex(o => o.id === t.dataset.o), j = i + (a === 'opt-up' ? -1 : 1); if (i >= 0 && j >= 0 && j < m.options.length) mutate(`옵션 순서 · ${m.options[i].name}`, (touch, items) => { [m.options[i], m.options[j]] = [m.options[j], m.options[i]]; items.push(['', '옵션 순서', m.options[j].name, a === 'opt-up' ? '위로' : '아래로']); }, {meta: true, src: 'config'}); break; }
     case 'opt-del': S.mg.delOpt = t.dataset.o; break;
     case 'opt-del-no': S.mg.delOpt = null; break;
-    case 'opt-del-yes': { const m = meta(), id = t.dataset.o, o = m.options.find(x => x.id === id); if (!o) break; mutate(`옵션 삭제 · ${o.name}`, (touch, items) => { units().list.forEach(u => { if ((u.s && u.s[id] != null) || (u.p && u.p[id] != null)) { touch(u._c); if (u.s) delete u.s[id]; if (u.p) { delete u.p[id]; if (!Object.keys(u.p).length) delete u.p; } } }); m.options = m.options.filter(x => x.id !== id); items.push(['', '옵션', o.name, '삭제']); }, {meta: true, src: 'config'}); S.mg.delOpt = null; if (c.opts) c.opts.delete(id); c.conds = c.conds.filter(x => x.o !== id); render(); toast('옵션을 삭제했습니다.', true); return; }
-    case 'ch-add': { const o = opts().find(o => o.id === t.dataset.o); if (!o) break; mutate(`선택지 추가 · ${o.name}`, (touch, items) => { const n = o.choices.reduce((x, ch) => Math.max(x, +String(ch.id).replace(/\D/g, '') || 0), 0) + 1; o.choices.push({id: 'c' + n, name: '새 선택지'}); items.push(['', o.name, '', '선택지 추가']); }, {meta: true, src: 'config'}); break; }
-    case 'ch-del': { const o = opts().find(o => o.id === t.dataset.o), cid = t.dataset.c; if (!o || o.choices.length < 2) return; const nm = chName(o, cid); mutate(`선택지 삭제 · ${o.name} ${nm}`, (touch, items) => { const wasBase = baseId(o) === cid; o.choices = o.choices.filter(ch => ch.id !== cid); if (wasBase) { o.choices.forEach(ch => delete ch.b); o.choices[0].b = 1; } units().list.forEach(u => { const hs = u.s && u.s[o.id] === cid, hp = u.p && u.p[o.id] === cid; if (hs || hp) { touch(u._c); if (hs) delete u.s[o.id]; if (hp) { delete u.p[o.id]; if (!Object.keys(u.p).length) delete u.p; } } }); items.push(['', o.name, nm, '선택지 삭제']); }, {meta: true, src: 'config'}); render(); toast('선택지를 삭제했습니다.', true); return; }
+    case 'opt-del-yes': { const m = meta(), id = t.dataset.o, o = m.options.find(x => x.id === id); if (!o) break; let nW = 0, nR = 0;
+      // 그 옵션의 시공 체크·연계 규칙도 함께 지운다 (남겨 두면 나중에 같은 번호의 새 옵션에 붙음)
+      mutate(`옵션 삭제 · ${o.name}`, (touch, items) => { units().list.forEach(u => { const hw = !!(u.w && u.w[id]); if ((u.s && u.s[id] != null) || (u.p && u.p[id] != null) || hw) { touch(u._c); if (u.s) delete u.s[id]; if (u.p) { delete u.p[id]; if (!Object.keys(u.p).length) delete u.p; } if (hw) { nW++; delete u.w[id]; if (!Object.keys(u.w).length) delete u.w; } } }); const rs = (m.rules || []).filter(r => r.a !== id && r.b !== id); nR = (m.rules || []).length - rs.length; if (nR) m.rules = rs; m.options = m.options.filter(x => x.id !== id); items.push(['', '옵션', o.name, '삭제' + (nW ? ` (시공 체크 ${fmt(nW)}건 포함)` : '') + (nR ? ` · 연계 규칙 ${nR}개` : '')]); }, {meta: true, src: 'config'});
+      S.mg.delOpt = null; if (c.opts) c.opts.delete(id); c.conds = c.conds.filter(x => x.o !== id); render(); toast('옵션을 삭제했습니다.' + (nW || nR ? ` ${[nW ? `시공 체크 ${fmt(nW)}건` : '', nR ? `연계 규칙 ${nR}개` : ''].filter(Boolean).join('·')}도 함께 지웠습니다.` : ''), true); return; }
+    case 'ch-add': { const o = opts().find(o => o.id === t.dataset.o); if (!o) break; mutate(`선택지 추가 · ${o.name}`, (touch, items) => { o.choices.push({id: nextChoiceId(o), name: '새 선택지'}); items.push(['', o.name, '', '선택지 추가']); }, {meta: true, src: 'config'}); break; }
+    case 'ch-del': { const o = opts().find(o => o.id === t.dataset.o), cid = t.dataset.c; if (!o || o.choices.length < 2) return; const nm = chName(o, cid); mutate(`선택지 삭제 · ${o.name} ${nm}`, (touch, items) => { const wasBase = baseId(o) === cid; o.choices = o.choices.filter(ch => ch.id !== cid); if (wasBase) { o.choices.forEach(ch => delete ch.b); o.choices[0].b = 1; } units().list.forEach(u => { const hs = u.s && u.s[o.id] === cid, hp = u.p && u.p[o.id] === cid, w = u.w && u.w[o.id], hw = !!(w && w.c === cid); if (hs || hp || hw) { touch(u._c); if (hs) delete u.s[o.id]; if (hp) { delete u.p[o.id]; if (!Object.keys(u.p).length) delete u.p; } if (hw) u.w[o.id] = Object.assign({}, w, {c: '?' + cid, cn: nm}); } });
+        // 완료 당시 선택이 지운 선택지인 체크는 이름만 남기고('?' 번호) 재시공 확인으로 둔다. 그 선택지를 쓰는 연계 규칙도 고친다
+        const m = meta(); if ((m.rules || []).length) m.rules = m.rules.map(r => r.b === o.id && (r.bc || []).includes(cid) ? Object.assign({}, r, {bc: r.bc.filter(x => x !== cid)}) : r).filter(r => !(r.a === o.id && r.ac === cid) && !(r.b === o.id && !(r.bc || []).length));
+        items.push(['', o.name, nm, '선택지 삭제']); }, {meta: true, src: 'config'}); render(); toast('선택지를 삭제했습니다.', true); return; }
     default: return;
   }
   render();
@@ -3465,7 +3699,7 @@ document.addEventListener('change', e => {
     case 'gq': { const q = t.value; t.value = ''; jumpUnit(q); return; }
     case 'cmp-fmin': S.cmp.fmin = t.value; break;
     case 'cmp-fmax': S.cmp.fmax = t.value; break;
-    case 'ue': { const u = unitNow(); if (!u) return; const f = t.dataset.f, v = norm(t.value), old = u[f] || ''; if (v === old) return; mutate(`${ukey(u)} ${FIELD[f]} 수정`, (touch, items) => { touch(u._c); if (v) u[f] = v; else delete u[f]; items.push([ukey(u), FIELD[f], old, v]); }); return; }
+    case 'ue': { const u = unitNow(); if (!u) return; const f = t.dataset.f, v0 = norm(t.value), v = f === 'n' && v0 && maskNew() ? maskName(v0) : v0, old = u[f] || ''; if (v !== v0) t.value = v; if (v === old) return; mutate(`${ukey(u)} ${FIELD[f]} 수정`, (touch, items) => { touch(u._c); if (v) u[f] = v; else delete u[f]; items.push([ukey(u), FIELD[f], old, v]); }); return; }
     case 'ue-opt': { const u = unitNow(), o = opts().find(x => x.id === t.dataset.o); if (!u || !o) return; const old = sel(u, o), nv = t.value || null; if (old === nv) return; mutate(`${ukey(u)} ${shortName(o.name)} 변경`, (touch, items) => { touch(u._c); setSel(u, o, nv); items.push([ukey(u), o.name, old ? chName(o, old) : '해당 없음', nv ? chName(o, nv) : '해당 없음']); }); break; }
     case 'ue-flag': { const u = unitNow(); if (!u) return; const v = t.value, of = flagOf(u), nf = (meta().flags || []).find(x => x.id === v); if ((u.f || '') === v) return; mutate(`${ukey(u)} 색상 표시`, (touch, items) => { touch(u._c); if (v) u.f = v; else delete u.f; items.push([ukey(u), '색상 표시', of ? of.label : '', nf ? nf.label : '']); }); break; }
     case 'ue-c': { const u = unitNow(); if (!u) return; const v = t.value === '' ? undefined : +t.value; if (u.c === v) return; mutate(`${ukey(u)} 옵션계약`, (touch, items) => { touch(u._c); const fr = cText(u.c); if (v === undefined) delete u.c; else u.c = v; items.push([ukey(u), '옵션계약', fr, cText(v)]); }); break; }
@@ -3486,8 +3720,8 @@ document.addEventListener('change', e => {
     case 'imp-more': { const fs = [...(t.files || [])]; t.value = ''; if (fs.length) loadImports(fs, S.mg.imp); return; }
     case 'imp-shsel': { const p = impNow(), i = +t.value, s = new Set(p.shSel || []); if (t.checked) s.add(i); else s.delete(i); p.shSel = [...s]; break; }
     case 'imp-mask': S.mg.imp.mask = t.checked; if (S.mg.imp.mode === 'update') break; return;
-    case 'pj-name': m.name = norm(t.value) || '이름 없는 단지'; saveMeta(); renderHead(); return;
-    case 'pj-asof': m.asOf = t.value; saveMeta(); return;
+    case 'pj-name': { if (!m) return; const nv = norm(t.value) || '이름 없는 단지', old = m.name || ''; if (nv === old) return; mutate(`단지 이름 · ${nv}`, (touch, items) => { m.name = nv; items.push(['', '단지 이름', old, nv]); }, {meta: true, src: 'config'}); return; }
+    case 'pj-asof': { if (!m) return; const old = m.asOf || ''; if (t.value === old) return; mutate(`기준일 · ${t.value || '없음'}`, (touch, items) => { m.asOf = t.value; items.push(['', '기준일', old, t.value]); }, {meta: true, src: 'config'}); return; }
     case 'flag-name': { const f = (m.flags || [])[+t.dataset.i], nv = norm(t.value) || '표시'; if (!f || f.label === nv) return; const old = f.label; mutate(`색상 표시 이름 · ${nv}`, (touch, items) => { f.label = nv; items.push(['', '색상 표시 이름', old, nv]); }, {meta: true, src: 'config'}); return; }
     case 'opt-name': { const o = opts().find(o => o.id === t.dataset.o), nv = norm(t.value) || '옵션'; if (!o || o.name === nv) return; const old = o.name; mutate(`옵션 이름 · ${nv}`, (touch, items) => { o.name = nv; items.push(['', '옵션 이름', old, nv]); }, {meta: true, src: 'config'}); return; }
     case 'ch-name': { const o = opts().find(o => o.id === t.dataset.o), c = o && o.choices.find(c => c.id === t.dataset.c), nv = norm(t.value) || '선택지'; if (!c || c.name === nv) return; const old = c.name; mutate(`선택지 이름 · ${o.name}`, (touch, items) => { c.name = nv; items.push(['', o.name + ' 선택지', old, nv]); }, {meta: true, src: 'config'}); return; }

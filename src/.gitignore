@@ -42,3 +42,6 @@ tests/w/tw1.out
 # 테스트 실행 결과
 tests/big/t13.json
 tests/dummy2/t10.json
+tests/big/img_backup.json
+tests/big/w_backup.json
+tests/big/work.xlsx

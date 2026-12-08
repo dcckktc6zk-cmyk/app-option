@@ -1,0 +1,47 @@
+# 실제 단지 자료 — 절대 공개 저장소에 올리지 않음
+private/
+tests/u0/
+tests/u1/src.xlsx
+tests/u1/shots/
+tests/t/seed.json
+tests/t/src.xlsx
+tests/t/src_update.xlsx
+tests/t/out/
+
+# 실행하면 만들어지는 파일
+node_modules/
+pwa/upload/
+tests/t/page.html
+tests/t/page13.html
+tests/split/pagem.html
+tests/mob/
+tests/**/shots/
+tests/**/*.log
+tests/**/*.json.out
+demo/shots/
+demo/verify.json
+demo/walk.json
+demo/walk_m.json
+__pycache__/
+*.zip
+
+# 양식 점검 결과·LibreOffice 프로필
+tests/formats/probe.json
+tests/formats/xlscmp.json
+tests/formats/lo_prof/
+
+# 커밋하는 zip은 데스크톱 소스뿐이다 (배포는 저장소 맨 위 17개로 한다)
+release/
+!desktop_v1.0_src.zip
+
+# 시공 체크 유지 시험 결과
+tests/w/hook/
+tests/w/*.png
+tests/w/tw1.out
+
+# 테스트 실행 결과
+tests/big/t13.json
+tests/dummy2/t10.json
+tests/big/img_backup.json
+tests/big/w_backup.json
+tests/big/work.xlsx

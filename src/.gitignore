@@ -45,3 +45,4 @@ tests/dummy2/t10.json
 tests/big/img_backup.json
 tests/big/w_backup.json
 tests/big/work.xlsx
+tests/t/out_card/

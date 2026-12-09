@@ -6,7 +6,7 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
 - 매달 오는 갱신본을 대조해 바뀐 것만 반영
 - 시공 체크와 재시공 자동 표시, 연계 규칙 검사
 
-목표는 현장 업무 혁신이다. 현재 v1.4.10 (2026-12-09).
+목표는 현장 업무 혁신이다. 현재 v1.4.11 (2026-12-09).
 이전 작업은 claude.ai 대화에서 했고, 이 파일이 그 인수인계 문서다.
 
 이 저장소(dcckktc6zk-cmyk/app-option)는 **공개** 저장소이고 GitHub Pages로 바로 서비스된다.
@@ -68,7 +68,7 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
 - 엑셀 내보내기는 자체 xlsx 작성기(XL.book)를 쓴다. 칸 모양 s: {b, sz(글자 크기), fill, h, wrap, border(false·'m' 굵은 검정), title, note, pct}, 시트: {rows, merges, cols, heights, freeze, autoFilter, landscape, fit, paper(9 A4·8 A3), center, breaks(이 행 다음 쪽 나누기, 1부터), images([{key, data, type, r, c, dx, dy, w, h}], px 단위, 같은 key는 그림 파일 하나)}.
 - 세대별 옵션 카드(exportCards, v1.4.10): 세대마다 A3 가로 한 장. 첫 줄은 동·호·TYPE(9칸)과 비고(2칸), 옵션은 선택지 수만큼 칸을 차지하며 27칸 폭에 왼쪽부터 채운다(cardLayout, 모든 세대가 같은 배치).
   고른 선택지 칸에 ●, sel이 null이면 '해당 없음'. 선택지 이름은 chLabel에서 ' : ' 앞부분만(겹치지 않을 때, cardLabel). 고른 선택지에 사진(c.img)이 있으면 카드 아래에 6장씩 넣는다(cardPics). 계약자 이름은 넣지 않는다.
-  순서는 라인별로 아래층부터(현장 카드 양식과 같게). 글자 크기·줄 높이도 사용자가 준 현장 카드 양식(동·호 48pt, 옵션 이름 22pt, 선택지 14pt, ● 36pt)을 따랐다.
+  순서는 라인별로 아래층부터(현장 카드 양식과 같게). exportCards(dong, keys): keys(ukey Set)를 주면 그 세대만 — 세대 비교 비교표 위 「옵션 카드」(x-card-sel, S.cmp.sel). 관리 → 내보내기의 「옵션 구성으로 가기」(go-optcfg)는 #optCfg로 스크롤한다(폰에서는 옵션 구성이 관리 맨 아래라 사진 버튼을 못 찾았다). 글자 크기·줄 높이도 사용자가 준 현장 카드 양식(동·호 48pt, 옵션 이름 22pt, 선택지 14pt, ● 36pt)을 따랐다.
 
 ## 가져오기 파이프라인
 1. parseImportFile이 파일 앞부분을 보고 형식을 정한다. 확장자는 믿지 않는다(웹 시스템은 HTML이나 텍스트를 .xls로 내려주는 경우가 많다).
@@ -175,7 +175,7 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
    - 주소는 http://localhost:8099/pwa/upload/
    - tests/t: p2.js p4.js p5.js p6.js p7.js가 모두 "errors": []
    - tests/w: tw1.js(시공 체크 유지 — 이름만 바뀐 선택지·통째로 교체·시공 체크 옮기기) "bad": []. 먼저 `python tests/w/mkhook.py`(빌드본에 시험용 훅을 넣어 tests/w/hook/에 복사)
-   - tests/t: pcard.js(시연 백업 복원 → 옵션 카드 전체·한 동 받기, "errors": []) 다음 `python tests/t/cardcheck.py`(카드 536장, ● 위치 bad 0, 이름 0)
+   - tests/t: pcard.js(시연 백업 복원 → 옵션 카드 전체·한 동·세대 비교에서 고른 4세대·1세대 받기, "errors": [], "photoBtnVisible": true) 다음 `python tests/t/cardcheck.py`(카드 536장, 고른 세대 sel 4·one 1, ● 위치 bad 0, 이름 0)
    - demo: walk.js(데스크톱 시연 흐름), walk_m.js(폰·오프라인), walk_r.js(백업 복원)
      - walk.js는 demo/out의 비상용 백업 두 개를 새로 쓴다. 앱이 바뀐 게 아니면 커밋하지 않아도 된다.
 4. 이 저장소에서 못 돌리는 것(실제 자료가 필요): tests/t/t7.js, t8.js, p8.js, tests/u1/verify.js(실제 가전 파일, 기준 "paid": 918), tests/audit/bundle.js, tools/build_live.py
@@ -209,6 +209,7 @@ Playwright 주의:
 | v1.4.8 | 층 × 라인 배치도형 옵션표 읽기(layoutSheet), 동별 시트 자동 합치기, 시트 「모두 고르기」, 표기만 다른 옵션 안내(similarOpts), 가져오기 안내 「더 보기」 |
 | v1.4.9 | 코드 점검 15건 수정: 지운 옵션·선택지 id 재사용 방지, 백업 복원본 삭제 시 원본 사진 보호, PWA 두 창 동기화(storage 이벤트), 통째로 교체 때 연계 규칙 따라가기, 연락처 열을 이름 열로 잡던 것, 이름 가리기 강화, 백업 알림, 서비스 워커 404 저장 방지·약한 신호 4초, 아이폰 저장 공간 표시(사파리는 글자당 2바이트), 묶음 id 충돌 방지, 데스크톱 zip의 실제 자료 제거, 되돌리기 범위, 사용 실적은 완료·재시공 표시만, 구형 아이폰 배치도 색(color-mix 대신 반투명 겹치기), 1904 날짜 체계. 원본을 공개 저장소 app-option의 src/로 합치고 머지로 배포 |
 | v1.4.10 | 세대별 옵션 카드(인쇄용 엑셀): 세대마다 A3 한 장, 고른 선택지에 ●, 고른 선택지 사진. xlsx 작성기에 글자 크기·굵은 테두리·쪽 나누기·그림 추가 |
+| v1.4.11 | 옵션 카드를 세대 비교에서 담은 세대만 받기, 관리 → 내보내기에 「옵션 구성으로 가기 (선택지 사진 넣기)」 |
 
 ## 알려진 사항
 - 아이폰 홈 화면 앱의 상단 색은 「홈 화면에 추가」할 때 고정된다(WebKit 버그 316008).

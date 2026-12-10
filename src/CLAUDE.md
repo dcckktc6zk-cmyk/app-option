@@ -6,7 +6,7 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
 - 매달 오는 갱신본을 대조해 바뀐 것만 반영
 - 시공 체크와 재시공 자동 표시, 연계 규칙 검사
 
-목표는 현장 업무 혁신이다. 현재 v1.4.12 (2026-12-10).
+목표는 현장 업무 혁신이다. 현재 v1.4.13 (2026-12-10).
 이전 작업은 claude.ai 대화에서 했고, 이 파일이 그 인수인계 문서다.
 
 이 저장소(dcckktc6zk-cmyk/app-option)는 **공개** 저장소이고 GitHub Pages로 바로 서비스된다.
@@ -66,6 +66,8 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
   - 백업에는 「이 단지」와 「모든 단지(bundle)」 두 가지가 있다.
 - 「Claude로 구조 분석」(S.sample)은 claude.ai 아티팩트판에서만 나온다. PWA에는 없다.
 - 엑셀 내보내기는 자체 xlsx 작성기(XL.book)를 쓴다. 칸 모양 s: {b, sz(글자 크기), fill, h, wrap, border(false·'m' 굵은 검정), title, note, pct}, 시트: {rows, merges, cols, heights, freeze, autoFilter, landscape, fit, paper(9 A4·8 A3), center, breaks(이 행 다음 쪽 나누기, 1부터), images([{key, data, type, r, c, dx, dy, w, h}], px 단위, 같은 key는 그림 파일 하나)}.
+- 현황 숫자 칸 중 세대 묶음이 있는 것(유상 1개 이상·체결·미체결·연계 위반·재시공·색상 표시)은 button.stat(data-act stat-go)이고, statGo가 그 세대를 S.cmp.sel에 담아 세대 비교로 간다. 세대 화면 「카드」는 x-card-one(exportCards(null, Set[key])).
+- 폰(≤640px): 화면 머리의 단지 이름 h1은 숨긴다(위 막대에 있음). 동·타입 칩 줄은 .chips-x로 한 줄 가로 스크롤, data-scroll로 위치를 지키고 render 끝에서 고른 칩이 보이게 맞춘다. #toast z-index 30(설치 안내 #installTip 20 위).
 - 내보내기 파일 이름(fname)은 「단지_무엇을_YYMMDD.확장자」. 무엇을에 동(nDong: 모두 한 동일 때)·세대 수·기준(집계표 타입별, 배치도 색 기준)·건수를 넣는다. saveBook은 알림 끝에 (파일 이름: …)을 붙인다.
 - 세대별 옵션 카드(exportCards, v1.4.10): 세대마다 A3 가로 한 장. 첫 줄은 동·호·TYPE(9칸)과 비고(2칸), 옵션은 선택지 수만큼 칸을 차지하며 27칸 폭에 왼쪽부터 채운다(cardLayout, 모든 세대가 같은 배치).
   고른 선택지 칸에 ●, sel이 null이면 '해당 없음'. 선택지 이름은 chLabel에서 ' : ' 앞부분만(겹치지 않을 때, cardLabel). 고른 선택지에 사진(c.img)이 있으면 카드 아래에 6장씩 넣는다(cardPics). 계약자 이름은 넣지 않는다.
@@ -177,7 +179,7 @@ GS건설 아파트 현장(전기·통신) 담당자가 만드는 현장용 웹�
    - tests/t: p2.js p4.js p5.js p6.js p7.js가 모두 "errors": []
    - tests/w: tw1.js(시공 체크 유지 — 이름만 바뀐 선택지·통째로 교체·시공 체크 옮기기) "bad": []. 먼저 `python tests/w/mkhook.py`(빌드본에 시험용 훅을 넣어 tests/w/hook/에 복사)
    - tests/t: pcard.js(시연 백업 복원 → 옵션 카드 전체·한 동·세대 비교에서 고른 4세대·1세대 받기, "errors": [], "photoBtnVisible": true) 다음 `python tests/t/cardcheck.py`(카드 536장, 고른 세대 sel 4·one 1, ● 위치 bad 0, 이름 0)
-   - tests/t: pname.js(엑셀·백업 내보내기를 모두 눌러 파일 이름과 알림 확인, "bad": []). 브라우저를 UTF-8 로캘로 띄운다(C 로캘에서는 한글 파일 이름이 download로 받힌다. 테스트 환경 문제이고 실제 기기와는 상관없음)
+   - tests/t: pname.js(엑셀·백업 내보내기와 세대 「카드」를 모두 눌러 파일 이름과 알림 확인, 현황 숫자 칸 3개를 눌러 비교에 담긴 세대 수 확인, "bad": []). 브라우저를 UTF-8 로캘로 띄운다(C 로캘에서는 한글 파일 이름이 download로 받힌다. 테스트 환경 문제이고 실제 기기와는 상관없음)
    - demo: walk.js(데스크톱 시연 흐름), walk_m.js(폰·오프라인), walk_r.js(백업 복원)
      - walk.js는 demo/out의 비상용 백업 두 개를 새로 쓴다. 앱이 바뀐 게 아니면 커밋하지 않아도 된다.
 4. 이 저장소에서 못 돌리는 것(실제 자료가 필요): tests/t/t7.js, t8.js, p8.js, tests/u1/verify.js(실제 가전 파일, 기준 "paid": 918), tests/audit/bundle.js, tools/build_live.py
@@ -213,6 +215,7 @@ Playwright 주의:
 | v1.4.10 | 세대별 옵션 카드(인쇄용 엑셀): 세대마다 A3 한 장, 고른 선택지에 ●, 고른 선택지 사진. xlsx 작성기에 글자 크기·굵은 테두리·쪽 나누기·그림 추가 |
 | v1.4.11 | 옵션 카드를 세대 비교에서 담은 세대만 받기, 관리 → 내보내기에 「옵션 구성으로 가기 (선택지 사진 넣기)」 |
 | v1.4.12 | 내보내기 파일 이름에 내용(동·세대 수·기준·건수)을 넣고, 저장 알림에 파일 이름 표시 |
+| v1.4.13 | 현황 숫자 칸 누르면 그 세대를 비교에 담기, 세대 화면 「카드」(한 세대), 폰: 화면 머리 단지 이름 숨김·동/타입 칩 가로 스크롤·저장 알림을 설치 안내 위로 |
 
 ## 알려진 사항
 - 아이폰 홈 화면 앱의 상단 색은 「홈 화면에 추가」할 때 고정된다(WebKit 버그 316008).

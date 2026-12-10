@@ -1,4 +1,4 @@
-// 내보내기 파일 이름 시험: 시연 백업 복원 → 엑셀·백업 내보내기를 모두 눌러, 앱이 붙인 파일 이름과 알림을 본다.
+// 내보내기 파일 이름 시험 (+ 세대 화면 「카드」, 현황 숫자 칸 누르기): 시연 백업 복원 → 엑셀·백업 내보내기를 모두 눌러, 앱이 붙인 파일 이름과 알림을 본다.
 // 이름은 「단지_무엇을_날짜.확장자」이고, 무엇을에는 동·세대 수·기준이 들어가야 한다. "bad": []이면 통과
 // 브라우저는 UTF-8 로캘로 띄운다(C 로캘이면 한글 파일 이름이 download로 바뀌어 받힌다. 실제 기기와는 상관없음)
 // 먼저 python pwa/build_pwa.py, 그리고 src/에서 python -m http.server 8099 --bind 127.0.0.1
@@ -38,10 +38,22 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const k of keys) { await p.click(`[data-act="cmp-toggle"][data-key="${k}"]`); await sleep(120); }
   await grab('cmp', '[data-act="x-cmp"]');
   await grab('cardSel', '[data-act="x-card-sel"]');
+  // 세대 화면의 「카드」(한 세대)
+  await go('#units'); await p.click('[data-act="uv-dong"][data-v="101"]'); await sleep(300); await p.click('#cell-101-303'); await sleep(500);
+  await grab('cardOne', '[data-act="x-card-one"]');
+  // 현황 숫자 칸 → 세대 비교에 담기 (연계 규칙 위반, 옵션계약 미체결)
+  R.statGo = {};
+  for (const k of ['bad', 'unc', 'paid']) {
+    await go('#overview'); const want = await p.$eval(`[data-act="stat-go"][data-v="${k}"] b`, b => b.textContent.trim());
+    await p.click(`[data-act="stat-go"][data-v="${k}"]`); await sleep(600);
+    const got = await p.evaluate(() => ({hash: location.hash, n: (document.querySelector('.cmp-top .tag') || {}).textContent || ''}));
+    R.statGo[k] = [want, got.n];
+    if (got.hash !== '#compare' || got.n.replace(/[^0-9]/g, '') !== want.replace(/[^0-9]/g, '')) R.bad.push(`statGo ${k}: 숫자 ${want}, 비교 ${got.n} ${got.hash}`);
+  }
   const d = new Date(), st = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   const want = {all: /^데모센트럴자이_전체세대목록_536세대_/, elev: /^데모센트럴자이_동별배치도_[^_]+_/, card: /^데모센트럴자이_전체_옵션카드_536세대_/, hist: /^데모센트럴자이_변경이력_\d+건_/,
     work: /^데모센트럴자이_시공현황_/, backup: /^데모센트럴자이_백업_.*\.json$/, pivot: /^데모센트럴자이_집계표_(타입|동|동라인)별_/, card102: /^데모센트럴자이_102동_옵션카드_\d+세대_/,
-    cmp: /^데모센트럴자이_103동_세대비교_3세대_/, cardSel: /^데모센트럴자이_103동_선택3세대_옵션카드_/};
+    cmp: /^데모센트럴자이_103동_세대비교_3세대_/, cardOne: /^데모센트럴자이_101-303_옵션카드_/, cardSel: /^데모센트럴자이_103동_선택3세대_옵션카드_/};
   for (const [k, re] of Object.entries(want)) { const n = R.names[k]; if (n == null) { if (k !== 'work') R.bad.push(`${k}: 받지 못함`); continue; } if (!re.test(n) || !n.includes('_' + st + '.')) R.bad.push(`${k}: 이름 ${n}`); }
   R.errors = errs;
   console.log(JSON.stringify(R, null, 1));

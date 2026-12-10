@@ -98,6 +98,10 @@ main.wrap{padding-block:18px 56px;display:flex;flex-direction:column;gap:18px}
 /* overview */
 .stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .stat{flex:1 1 130px;padding:12px 16px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin:0 -1px -1px 0}
+button.stat{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;font:inherit;color:inherit;background:transparent;border-top:0;border-left:0;cursor:pointer;position:relative}
+button.stat::after{content:'›';position:absolute;right:10px;top:9px;color:var(--faint,#94A3B8);font-size:18px;line-height:1}
+@media (hover:hover){ button.stat:hover{background:var(--accent-soft,rgba(37,99,235,.08))} }
+button.stat:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .stat span{font-size:12px;color:var(--ink-2)}
 .dists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px 28px}
@@ -184,7 +188,7 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:10
 .oedit .ch input[type=text]{flex:1}
 .err{color:var(--danger)} .warn{color:var(--k2);background:transparent}
 .steps{display:flex;flex-direction:column;gap:12px}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:6px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:6px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:calc(100vw - 32px)}
 #toast.show{opacity:1}
 /* v4 */
 .undo{display:inline-flex;align-items:center;gap:5px}
@@ -295,6 +299,10 @@ a.lnk{font-family:var(--font)}
   .tabs a[aria-current="page"] .badge{background:var(--accent);color:var(--on-accent)}
   main.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px)}
+  .phead .ptitle h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}   /* 단지 이름은 위 막대에 이미 있음 */
+  .chips-x{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-16px;padding-right:16px}
+  .chips-x::-webkit-scrollbar{display:none}
+  .chips-x>*{flex:0 0 auto}
   input,select,textarea{font-size:16px!important}
   .uv>.detail{scroll-margin-top:calc(var(--barh,52px) + 8px)}
 }
@@ -2549,6 +2557,17 @@ function jumpUnit(q) {
   S.uv.dong = u.d; S.uv.key = ukey(u); S.uv.edit = false; S.uv.del = false; S.uv.focus = true; S.uv.reveal = true; pushRecent(ukey(u));
   if (S.tab !== 'units') location.hash = '#units'; else render();
 }
+// 현황의 숫자 칸을 누르면 그 세대들을 세대 비교에 담는다
+function statGo(v) {
+  const U = units().list, m = meta(), TO = trackedOpts(), f = v.startsWith('f:') ? (m.flags || []).find(x => x.id === v.slice(2)) : null;
+  const pick = {paid: u => paidCount(u) > 0, con: u => u.c === 1, unc: u => u.c === 0, bad: u => unitBroken(u).length > 0, redo: u => TO.some(o => wStat(u, o) === 'redo')}[v] || (f ? u => u.f === f.id : null);
+  const label = {paid: '유상옵션 1개 이상', con: '옵션계약 체결', unc: '옵션계약 미체결', bad: '연계 규칙 위반', redo: '재시공 확인 필요'}[v] || (f ? f.label : '');
+  const list = pick ? U.filter(pick) : []; if (!list.length) return;
+  cmpInit(); const c = S.cmp;
+  c.sel = new Set(list.map(ukey)); c.fd = new Set(); c.ft = new Set(); c.ff = new Set(); c.conds = []; c.fmin = ''; c.fmax = ''; c.diff = false; c.sort = null; c.flip = false;
+  toast(`${label} — ${fmt(list.length)}세대를 비교에 담았습니다.`);
+  location.hash = '#compare';
+}
 function drill(oid, cid, dim, k) {
   const o = opts().find(o => o.id === oid); if (!o) return;
   const list = units().list.filter(u => sel(u, o) === cid && (!dim || pkey(dim, u) === k));
@@ -2581,12 +2600,12 @@ function vOverview() {
   const stats = optStats(), O = ovOpts(stats);
   const hasC = U.some(u => u.c != null), con = U.filter(u => u.c === 1).length, unc = U.filter(u => u.c === 0).length;
   const pcs = U.map(paidCount), paidHH = pcs.filter(n => n > 0).length, avg = pcs.reduce((a, b) => a + b, 0) / U.length;
-  const stat = (v, l) => `<div class="stat"><b class="num">${v}</b><span>${l}</span></div>`;
-  let h = `<div class="stats">${stat(fmt(U.length), '전체 세대')}${stat(fmt(paidHH), '유상옵션 1개 이상 · ' + pct(paidHH, U.length))}${stat(avg.toFixed(1) + '개', '세대당 평균 유상옵션')}${stat(opts().length, '옵션 항목')}`;
-  if (hasC) h += stat(fmt(con), '옵션계약 체결 · ' + pct(con, U.length)) + stat(fmt(unc), '옵션계약 미체결');
-  { const bad = U.filter(u => unitBroken(u).length).length; if (bad) h += `<div class="stat" style="border-color:#D97706"><b class="num" style="color:#B45309">${fmt(bad)}</b><span>연계 규칙 위반 세대</span></div>`; }
-  { let rd = 0; const TO = trackedOpts(); U.forEach(u => TO.forEach(o => { if (wStat(u, o) === 'redo') rd++; })); if (rd) h += `<div class="stat" style="border-color:#DC2626"><b class="num" style="color:#DC2626">${fmt(rd)}</b><span>재시공 확인 필요 (완료 뒤 옵션 변경 포함)</span></div>`; }
-  (m.flags || []).forEach(f => { const n = U.filter(u => u.f === f.id).length; if (n) h += `<div class="stat"><b class="num">${fmt(n)}</b><span><span class="flag" style="background:${safeColor(f.color)}"></span> ${esc(f.label)}</span></div>`; });
+  const stat = (v, l, go, st, nc) => go ? `<button class="stat go" data-act="stat-go" data-v="${esc(go)}" title="이 세대들을 세대 비교에 담기"${st ? ` style="${st}"` : ''}><b class="num"${nc ? ` style="color:${nc}"` : ''}>${v}</b><span>${l}</span></button>` : `<div class="stat"><b class="num">${v}</b><span>${l}</span></div>`;
+  let h = `<div class="stats">${stat(fmt(U.length), '전체 세대')}${stat(fmt(paidHH), '유상옵션 1개 이상 · ' + pct(paidHH, U.length), paidHH ? 'paid' : '')}${stat(avg.toFixed(1) + '개', '세대당 평균 유상옵션')}${stat(opts().length, '옵션 항목')}`;
+  if (hasC) h += stat(fmt(con), '옵션계약 체결 · ' + pct(con, U.length), con ? 'con' : '') + stat(fmt(unc), '옵션계약 미체결', unc ? 'unc' : '');
+  { const bad = U.filter(u => unitBroken(u).length).length; if (bad) h += stat(fmt(bad), '연계 규칙 위반 세대', 'bad', 'border-color:#D97706', '#B45309'); }
+  { let rd = 0; const TO = trackedOpts(); U.forEach(u => TO.forEach(o => { if (wStat(u, o) === 'redo') rd++; })); if (rd) h += stat(fmt(rd), '재시공 확인 필요 (완료 뒤 옵션 변경 포함)', 'redo', 'border-color:#DC2626', '#DC2626'); }
+  (m.flags || []).forEach(f => { const n = U.filter(u => u.f === f.id).length; if (n) h += stat(fmt(n), `<span class="flag" style="background:${safeColor(f.color)}"></span> ${esc(f.label)}`, 'f:' + f.id); });
   h += `</div>`;
   h += `<section class="panel"><div class="panel-h"><h2>옵션별 선택 분포</h2><span class="hint">선택지를 누르면 그 세대들을 비교 화면에 담습니다</span><div class="row sp" role="group" aria-label="정렬"><button class="chip" data-act="ov-sort" data-v="0" aria-pressed="${!S.ov.sort}">자료 순서</button><button class="chip" data-act="ov-sort" data-v="1" aria-pressed="${S.ov.sort}">유상 선택율 높은 순</button></div></div><div class="panel-b"><div class="dists">`;
   O.forEach(o => {
@@ -2680,12 +2699,12 @@ function vUnits() {
   }
   let h = `<div class="uv"><section class="panel"><div class="panel-h"><h2>${esc(dLabel(uv.dong))} ${WO ? '시공 체크' : '배치'}</h2>${WO ? '' : dsum}${S.downloads && !WO ? `<button class="btn sm" data-act="x-elev" title="모든 동의 배치도를 지금 색 기준으로 엑셀에 담습니다">배치도 엑셀</button><button class="btn sm" data-act="x-card" data-v="${esc(uv.dong)}" title="이 동의 세대마다 옵션 카드 한 장씩(A3 가로 인쇄용)">옵션 카드</button>` : ''}</div><div class="panel-b" style="display:flex;flex-direction:column;gap:12px">
     ${modeSw}
-    <div class="row" role="group" aria-label="동 선택">${D.map(d => `<button class="chip" data-act="uv-dong" data-v="${esc(d)}" aria-pressed="${d === uv.dong}">${esc(dLabel(d))}</button>`).join('')}</div>
+    <div class="row chips-x" data-scroll="dchips" role="group" aria-label="동 선택">${D.map(d => `<button class="chip" data-act="uv-dong" data-v="${esc(d)}" aria-pressed="${d === uv.dong}">${esc(dLabel(d))}</button>`).join('')}</div>
     ${workCtl}<label class="field" style="max-width:340px${WO ? ';display:none' : ''}">색 기준<select id="uvColor" data-ch="uv-color"><option value="paid"${uv.colorBy === 'paid' ? ' selected' : ''}>유상옵션 개수</option>${condActive() ? `<option value="cond"${uv.colorBy === 'cond' ? ' selected' : ''}>비교 화면 조건에 맞는 세대</option>` : ''}${flags.length ? `<option value="flag"${uv.colorBy === 'flag' ? ' selected' : ''}>색상 표시</option>` : ''}<optgroup label="옵션별 선택">${O.map(o => `<option value="${esc(o.id)}"${uv.colorBy === o.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}</optgroup></select></label>
     <div class="legend">${legend}</div><div class="scroll-x" data-scroll="elev">${elev}</div>
     <p class="hint">${WO ? (uv.quick ? '빠른 체크: 칸을 누르면 바로 완료/취소됩니다. 재시공 칸은 눌러서 내용을 확인하세요. 잘못 눌렀으면 되돌리기.' : '칸을 누르면 완료·재시공·메모·현장 사진을 남깁니다. 완료 뒤 옵션이 바뀐 세대는 자동으로 빨간색(재시공)이 됩니다.') : '<span class="kbd-only">방향키(↑↓←→)로 옆·위아래 세대로 옮겨 갑니다. </span>점선 칸은 이 자료에 없는 세대입니다.'}</p></div></section>`;
   const f = flagOf(u), inCmp = S.cmp.sel.has(uv.key), idx = us.indexOf(u), pc = paidCount(u);
-  h += `<section class="panel detail"><div class="panel-b" style="display:flex;flex-direction:column;gap:10px"><div class="unit-h"><span class="row" style="gap:6px;align-items:center"><button class="btn sm ic" data-act="unit-step" data-v="-1" aria-label="이전 세대"${idx > 0 ? '' : ' disabled'}>‹</button><span class="no">${esc(u.d)}<span class="faint">동</span> ${esc(u.h)}<span class="faint">호</span></span><button class="btn sm ic" data-act="unit-step" data-v="1" aria-label="다음 세대"${idx < us.length - 1 ? '' : ' disabled'}>›</button></span>${u.t ? `<span class="tag">${esc(u.t)}</span>` : ''}${pc ? `<span class="pill k1 num">유상 ${pc}개</span>` : `<span class="pill k0">유상 없음</span>`}${u.c === 0 ? `<span class="tag">옵션계약 미체결</span>` : ''}${f ? `<span class="tag"><span class="flag" style="background:${safeColor(f.color)}"></span>${esc(f.label)}</span>` : ''}<span class="row" style="margin-left:auto"><button class="btn sm" data-act="unit-share" title="이 세대 옵션을 카톡·문자로 보내거나 복사">공유</button><button class="btn sm${inCmp ? '' : ' pri'}" data-act="cmp-toggle" data-key="${esc(uv.key)}">${inCmp ? '비교에서 빼기' : '비교에 담기'}</button>${S.canWrite ? `<button class="btn sm" data-act="uv-edit">${uv.edit ? '수정 마치기' : '수정'}</button>` : ''}</span></div>`;
+  h += `<section class="panel detail"><div class="panel-b" style="display:flex;flex-direction:column;gap:10px"><div class="unit-h"><span class="row" style="gap:6px;align-items:center"><button class="btn sm ic" data-act="unit-step" data-v="-1" aria-label="이전 세대"${idx > 0 ? '' : ' disabled'}>‹</button><span class="no">${esc(u.d)}<span class="faint">동</span> ${esc(u.h)}<span class="faint">호</span></span><button class="btn sm ic" data-act="unit-step" data-v="1" aria-label="다음 세대"${idx < us.length - 1 ? '' : ' disabled'}>›</button></span>${u.t ? `<span class="tag">${esc(u.t)}</span>` : ''}${pc ? `<span class="pill k1 num">유상 ${pc}개</span>` : `<span class="pill k0">유상 없음</span>`}${u.c === 0 ? `<span class="tag">옵션계약 미체결</span>` : ''}${f ? `<span class="tag"><span class="flag" style="background:${safeColor(f.color)}"></span>${esc(f.label)}</span>` : ''}<span class="row" style="margin-left:auto"><button class="btn sm" data-act="unit-share" title="이 세대 옵션을 카톡·문자로 보내거나 복사">공유</button>${S.downloads ? `<button class="btn sm" data-act="x-card-one" data-key="${esc(uv.key)}" title="이 세대 옵션 카드(A3 한 장) 엑셀">카드</button>` : ''}<button class="btn sm${inCmp ? '' : ' pri'}" data-act="cmp-toggle" data-key="${esc(uv.key)}">${inCmp ? '비교에서 빼기' : '비교에 담기'}</button>${S.canWrite ? `<button class="btn sm" data-act="uv-edit">${uv.edit ? '수정 마치기' : '수정'}</button>` : ''}</span></div>`;
   if (uv.edit) {
     h += `<div class="row"><label class="field">타입<input id="ueT" data-ch="ue" data-f="t" value="${esc(u.t || '')}" size="8"></label><label class="field">계약자<input id="ueN" data-ch="ue" data-f="n" value="${esc(u.n || '')}" size="12"></label><label class="field">계약일<input id="ueCd" data-ch="ue" data-f="cd" type="date" value="${esc(u.cd || '')}"></label><label class="field">옵션계약일<input id="ueOd" data-ch="ue" data-f="od" type="date" value="${esc(u.od || '')}"></label><label class="field">옵션계약<select id="ueC" data-ch="ue-c"><option value=""${u.c == null ? ' selected' : ''}>—</option><option value="1"${u.c === 1 ? ' selected' : ''}>체결</option><option value="0"${u.c === 0 ? ' selected' : ''}>미체결</option></select></label><label class="field">색상 표시<select id="ueF" data-ch="ue-flag"><option value="">없음</option>${flags.map(x => `<option value="${esc(x.id)}"${u.f === x.id ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label><label class="field" style="flex:1 1 200px">메모<input id="ueM" data-ch="ue" data-f="m" value="${esc(u.m || '')}"></label></div><p class="hint">바꾸는 즉시 저장되고 변경 이력에 남습니다. 잘못 바꿨다면 위쪽 ‘되돌리기’를 누르세요.</p>`;
   } else {
@@ -2772,8 +2791,8 @@ function vCompare() {
   const candSel = cand.filter(u => c.sel.has(ukey(u))).length, outside = c.sel.size - candSel;
   const oh = (o, extra) => { const [a, b] = splitName(o.name); return esc(a) + (extra || '') + (b ? `<small class="sub">${esc(b)}</small>` : ''); };
   let h = `<div class="cmp-top"><section class="panel"><div class="panel-h"><h2>① 비교할 세대</h2><span class="tag num sp">${fmt(c.sel.size)}세대 선택</span><button class="btn sm" data-act="cmp-clear"${c.sel.size ? '' : ' disabled'}>모두 비우기</button></div><div class="panel-b" style="display:flex;flex-direction:column;gap:12px">
-   <div><div class="label" style="margin-bottom:4px">동</div><div class="row"><button class="chip" data-act="cmp-fd-all" aria-pressed="${!c.fd.size}">전체</button>${D.map(d => `<button class="chip" data-act="cmp-fd" data-v="${esc(d)}" aria-pressed="${c.fd.has(d)}">${esc(dLabel(d))}</button>`).join('')}</div></div>
-   ${T.length > 1 ? `<div><div class="label" style="margin-bottom:4px">타입</div><div class="row"><button class="chip" data-act="cmp-ft-all" aria-pressed="${!c.ft.size}">전체</button>${T.map(t => `<button class="chip" data-act="cmp-ft" data-v="${esc(t)}" aria-pressed="${c.ft.has(t)}">${esc(t)}</button>`).join('')}</div></div>` : ''}
+   <div><div class="label" style="margin-bottom:4px">동</div><div class="row chips-x" data-scroll="cfd"><button class="chip" data-act="cmp-fd-all" aria-pressed="${!c.fd.size}">전체</button>${D.map(d => `<button class="chip" data-act="cmp-fd" data-v="${esc(d)}" aria-pressed="${c.fd.has(d)}">${esc(dLabel(d))}</button>`).join('')}</div></div>
+   ${T.length > 1 ? `<div><div class="label" style="margin-bottom:4px">타입</div><div class="row chips-x" data-scroll="cft"><button class="chip" data-act="cmp-ft-all" aria-pressed="${!c.ft.size}">전체</button>${T.map(t => `<button class="chip" data-act="cmp-ft" data-v="${esc(t)}" aria-pressed="${c.ft.has(t)}">${esc(t)}</button>`).join('')}</div></div>` : ''}
    <div class="conds"><div class="label">옵션 조건</div>
    ${c.conds.map((cd, i) => { const o = allO.find(x => x.id === cd.o); return `<div class="cond"><select class="inp" id="cdO${i}" data-ch="cond-o" data-i="${i}" aria-label="조건 옵션">${allO.map(x => `<option value="${esc(x.id)}"${x.id === cd.o ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><div class="row">${o ? o.choices.map(x => `<button class="chip" data-act="cond-c" data-i="${i}" data-v="${esc(x.id)}" aria-pressed="${cd.cs.includes(x.id)}" title="${esc(x.name)}">${esc(chLabel(o, x))}</button>`).join('') : ''}${cd.cs.length ? '' : '<span class="hint">선택지를 고르지 않으면 유상 선택 세대 전체</span>'}</div><button class="btn sm ic" data-act="cond-del" data-i="${i}" aria-label="조건 삭제">×</button></div>`; }).join('')}
    <div class="row"><button class="btn sm" data-act="cond-add"${allO.length ? '' : ' disabled'}>+ 옵션 조건 추가</button>${flags.length ? `<span class="label" style="margin-left:4px">색상 표시</span>${flags.map(f => `<button class="chip" data-act="cmp-ff" data-v="${esc(f.id)}" aria-pressed="${c.ff.has(f.id)}"><span class="flag" style="background:${safeColor(f.color)}"></span>${esc(f.label)}</button>`).join('')}` : ''}${condActive() ? `<button class="btn sm" data-act="cond-elev" style="margin-left:auto">배치도에서 보기</button>` : ''}</div>
@@ -3045,6 +3064,7 @@ function render() {
   else h = vHead() + (S.tab === 'units' ? vUnits() : S.tab === 'compare' ? vCompare() : S.tab === 'history' ? vHistory() : vOverview());
   main.innerHTML = h;
   main.querySelectorAll('[data-scroll]').forEach(el => { const k = keep[el.dataset.scroll]; if (k) { el.scrollTop = k[0]; el.scrollLeft = k[1]; } });
+  main.querySelectorAll('.chips-x').forEach(el => { if (el.scrollWidth <= el.clientWidth) return; const on = el.querySelector('[aria-pressed="true"]:not([data-act$="-all"])'); if (!on) return; const l = on.offsetLeft - el.offsetLeft, r = l + on.offsetWidth; if (l < el.scrollLeft || r > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, l - 24); });   // 폰: 고른 동이 보이게
   if (aid) { const el = document.getElementById(aid); if (el) { try { el.focus({preventScroll: true}); } catch (e) {} } }
   if (S.uv.reveal && S.tab === 'units') { S.uv.reveal = false; S.uv.focus = false; const d = document.querySelector('.uv>.detail'); if (d && matchMedia('(max-width:900px)').matches) { try { d.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {} } }
   if (S.uv.focus && S.tab === 'units') { S.uv.focus = false; const el = document.getElementById('cell-' + S.uv.key); if (el) { try { el.focus({preventScroll: true}); el.scrollIntoView({block: 'nearest', inline: 'nearest'}); } catch (e) {} } }
@@ -3428,6 +3448,7 @@ document.addEventListener('click', e => {
     case 'ov-dim': S.ov.dim = v; break;
     case 'ov-val': S.ov.val = v; break;
     case 'ov-sort': S.ov.sort = v === '1'; break;
+    case 'stat-go': statGo(v || ''); return;
     case 'drill': drill(t.dataset.o, t.dataset.c, t.dataset.dim || '', t.dataset.k || ''); return;
     case 'unit-step': stepUnit(+v); return;
     case 'unit-share': shareUnit(); return;
@@ -3457,6 +3478,7 @@ document.addEventListener('click', e => {
     case 'x-all': exportAll(); return;
     case 'x-elev': exportElev(); return;
     case 'x-card': exportCards(v || null).catch(() => toast('옵션 카드를 만들지 못했습니다.')); return;
+    case 'x-card-one': exportCards(null, new Set([t.dataset.key])).catch(() => toast('옵션 카드를 만들지 못했습니다.')); return;
     case 'x-card-sel': exportCards(null, new Set(c.sel)).catch(() => toast('옵션 카드를 만들지 못했습니다.')); return;
     case 'go-optcfg': { const el = document.getElementById('optCfg'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
     case 'x-hist': exportHist(); return;

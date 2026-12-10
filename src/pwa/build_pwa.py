@@ -5,7 +5,7 @@
 import re, os, shutil, json, hashlib, math
 from PIL import Image, ImageDraw
 
-VERSION, BUILT = '1.4.11', '2026-12-09'
+VERSION, BUILT = '1.4.12', '2026-12-10'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, 'upload')

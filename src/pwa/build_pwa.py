@@ -5,7 +5,7 @@
 import re, os, shutil, json, hashlib, math
 from PIL import Image, ImageDraw
 
-VERSION, BUILT = '1.4.13', '2026-12-10'
+VERSION, BUILT = '1.4.14', '2026-12-10'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, 'upload')
@@ -173,6 +173,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     <li><b>홈 화면에 추가</b><span>아이콘으로 바로 열리고, 인터넷이 없어도 쓸 수 있습니다.</span></li>
     <li><b>가끔 백업</b><span>관리 → 백업 파일 저장. 폰을 바꿔도 그대로 복원됩니다.</span></li></ol>
     <p class="faint" style="font-size:12px;margin:16px 0 0">현장 업무 보조용 개인 제작 도구 · 회사 공식 시스템이 아닙니다 · v${V}</p></div>`;
+  // 카톡 안의 브라우저로 열리면 기본 브라우저(안드로이드 크롬 등·아이폰 사파리)로 넘긴다. 카톡 안에서는 자료가 카톡 쪽에 따로
+  // 저장되고 홈 화면 설치도 안 되기 때문. 카카오톡의 kakaotalk://web/openExternal 주소를 쓰고, 안 넘어갔을 때를 위해 안내와 버튼을 띄운다
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    const ext = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); };
+    window.addEventListener('load', () => setTimeout(ext, 300));
+    setTimeout(() => {
+      const k = document.createElement('div'); k.id = 'installTip'; k.setAttribute('role', 'status');
+      k.innerHTML = '<p>카카오톡 안의 화면입니다. 여기서 넣은 자료는 카톡 안에만 저장되고 설치도 안 됩니다. 기본 브라우저에서 여세요.</p><button class="go" type="button">브라우저로 열기</button><button class="x" type="button" aria-label="닫기">✕</button>';
+      document.body.appendChild(k);
+      k.querySelector('.go').onclick = ext;
+      k.querySelector('.x').onclick = () => k.remove();
+    }, 1200);
+    return;
+  }
   // 홈 화면 설치 안내 (설치 전, 한 번 닫으면 다시 안 뜸)
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let off = false; try { off = localStorage.getItem('aptopt-install-x') === '1'; } catch (e) {}

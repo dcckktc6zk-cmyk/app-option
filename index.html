@@ -587,7 +587,7 @@ window.__maskDefault = true;   // 폰 분실 대비: 엑셀을 가져올 때 계
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { if (window.__localInfo) window.__localInfo.persisted = v; }); } catch (e) {}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 (() => {
-  const V = '1.4.11', B = '2026-12-09';
+  const V = '1.4.12', B = '2026-12-10';
   if (window.__localInfo) window.__localInfo.about = `앱 버전 ${V} (${B}) · 현장 업무 보조용 개인 제작 도구이며, 회사 공식 시스템이 아닙니다.`;
   try { const pv = localStorage.getItem('aptopt-ver'); if (pv && pv !== V) window.__startupNote = `새 버전(${V})으로 업데이트되었습니다. 저장된 데이터는 그대로입니다.`; localStorage.setItem('aptopt-ver', V); } catch (e) {}
   window.__welcomeHTML = () => `<div class="panel welcome"><div class="wl-logos"><img src="gs-logo.png" alt="GS건설"><i></i><img class="wl-xi" src="xi-navy.png" alt="Xi"></div>
@@ -1921,9 +1921,12 @@ function saveFile(filename, data, okMsg, onOk) {
     toast(c === 'extension_not_enabled' || c === 'rejected_extension' ? '이 화면에서는 이 형식의 파일을 저장할 수 없습니다.' : c === 'rate_limited' ? '저장 창이 이미 열려 있습니다. 잠시 후 다시 시도해 주세요.' : '파일을 저장하지 못했습니다.');
   });
 }
-function saveBook(kind, sheets, okMsg) { XL.book(sheets).then(b => saveFile(fname(kind, 'xlsx'), b, okMsg), () => toast('엑셀 파일을 만들지 못했습니다.')); }
+function saveBook(kind, sheets, okMsg) { const fn = fname(kind, 'xlsx'); XL.book(sheets).then(b => saveFile(fn, b, (okMsg || '엑셀 파일을 저장했습니다.') + ` (파일 이름: ${fn})`), () => toast('엑셀 파일을 만들지 못했습니다.')); }
 const fileStamp = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()); };
-const fname = (kind, ext) => `${String((meta() || {}).name || '단지').replace(/[\\/:*?"<>|]/g, ' ').trim()}_${kind}_${fileStamp()}.${ext}`;
+const fpart = x => String(x).replace(/[\\/:*?"<>|·\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+// 파일 이름 = 단지_무엇을(동·세대 수·기준 등)_받은 날짜. 자료에 맞는 이름이 바로 보이게
+const fname = (kind, ext) => `${fpart((meta() || {}).name || '단지') || '단지'}_${fpart(kind).slice(0, 60)}_${fileStamp()}.${ext}`;
+const nDong = us => { const ds = [...new Set(us.map(u => u.d))]; return ds.length === 1 ? dLabel(ds[0]) + '_' : ''; };
 const KFILL = ['', '#DCE6FB', '#FBE3CF', '#D3F0E8', '#E8DDF8'], NAFILL = '#EEF1F5', HFILL = '#E3E8F0', TFILL = '#EEF1F5', HITFILL = '#8FADF0';
 const PAIDFILL = ['', '#DCE6FB', '#B9CCF7', '#8FADF0', '#6A90EA'];
 const HS = {b: 1, fill: HFILL, h: 'center', wrap: 1};
@@ -1946,13 +1949,13 @@ function exportPivot() {
   rows.push([{v: '합계', s: {b: 1, fill: TFILL}}, {v: P.total, s: TS}, ...P.tot.map(n => ({v: n, s: TS}))]);
   rows.push([{v: '선택율', s: {b: 1, fill: TFILL}}, {v: '', s: TS}, ...P.tot.map((n, i) => ({v: P.app[i] ? n / P.app[i] : '', s: Object.assign({pct: 1}, TS)}))]);
   rows.push([], [{v: `선택율은 해당 옵션이 적용되는 세대 수 대비입니다. 회색 칸은 그 ${DIMS[dim]}에 적용되지 않는 옵션입니다.`, s: {note: 1, border: false}}]);
-  saveBook('집계표', [{name: '집계표', rows, merges, cols: [dim === 'line' ? 16 : 12, 8, ...P.colsP.map(() => 12)], freeze: {r: 5, c: 2}, heights: {3: 46, 4: 46}, landscape: 1, fit: 1}], '집계표를 엑셀로 저장했습니다.');
+  saveBook(`집계표_${DIMS[dim].replace('·', '')}별`, [{name: '집계표', rows, merges, cols: [dim === 'line' ? 16 : 12, 8, ...P.colsP.map(() => 12)], freeze: {r: 5, c: 2}, heights: {3: 46, 4: 46}, landscape: 1, fit: 1}], '집계표를 엑셀로 저장했습니다.');
 }
 function exportCompare() {
   const {rows: U, O} = cmpRows();
   const head = ['동', '호', '타입', '계약자', '색상 표시', '유상 개수', ...O.map(o => o.name)], rows = [head.map(v => ({v, s: HS}))];
   U.forEach(u => { const f = flagOf(u); rows.push([{v: numOr(u.d), s: {h: 'center'}}, {v: numOr(u.h), s: {h: 'center'}}, {v: u.t || '', s: {h: 'center'}}, {v: u.n || '', s: {}}, {v: f ? f.label : '', s: f ? {fill: safeColor(f.color)} : {}}, {v: paidCount(u), s: {h: 'center'}}, ...O.map(o => optCell(u, o))]); });
-  saveBook('세대비교', [{name: '세대 비교', rows, cols: [7, 7, 8, 10, 12, 8, ...O.map(() => 16)], freeze: {r: 1, c: 2}, autoFilter: `A1:${colLetter(head.length - 1)}${U.length + 1}`, heights: {0: 40}}], '비교표를 엑셀로 저장했습니다.');
+  saveBook(`${nDong(U)}세대비교_${U.length}세대`, [{name: '세대 비교', rows, cols: [7, 7, 8, 10, 12, 8, ...O.map(() => 16)], freeze: {r: 1, c: 2}, autoFilter: `A1:${colLetter(head.length - 1)}${U.length + 1}`, heights: {0: 40}}], '비교표를 엑셀로 저장했습니다.');
 }
 function exportAll() {
   const U = units().list, O = opts();
@@ -1960,7 +1963,7 @@ function exportAll() {
   U.forEach(u => { const f = flagOf(u); rows.push([{v: numOr(u.d), s: {h: 'center'}}, {v: numOr(u.h), s: {h: 'center'}}, {v: u.t || '', s: {h: 'center'}}, {v: u.n || '', s: {}}, {v: u.cd || '', s: {h: 'center'}}, {v: u.od || '', s: {h: 'center'}}, {v: cText(u.c), s: {h: 'center'}}, {v: f ? f.label : '', s: f ? {fill: safeColor(f.color)} : {}}, {v: paidCount(u), s: {h: 'center'}}, ...O.map(o => optCell(u, o)), {v: u.m || '', s: {}}]); });
   const cfg = [['옵션', '선택지', '구분', '세대 수', '적용 타입'].map(v => ({v, s: HS}))];
   O.forEach(o => { const at = applyTypes(o).join(', '); o.choices.forEach((c, i) => cfg.push([{v: i ? '' : o.name, s: {b: 1}}, {v: c.name, s: {}}, {v: c.id === baseId(o) ? '기본' : '유상', s: {h: 'center'}}, {v: U.filter(u => sel(u, o) === c.id).length, s: {h: 'center'}}, {v: i ? '' : at, s: {}}])); });
-  saveBook('전체세대', [{name: '세대별 옵션', rows, cols: [7, 7, 8, 10, 11, 11, 9, 12, 8, ...O.map(() => 16), 24], freeze: {r: 1, c: 2}, autoFilter: `A1:${colLetter(head.length - 1)}${U.length + 1}`, heights: {0: 40}}, {name: '옵션 구성', rows: cfg, cols: [30, 32, 8, 9, 32], freeze: {r: 1}}], '전체 세대 목록을 엑셀로 저장했습니다.');
+  saveBook(`전체세대목록_${U.length}세대`, [{name: '세대별 옵션', rows, cols: [7, 7, 8, 10, 11, 11, 9, 12, 8, ...O.map(() => 16), 24], freeze: {r: 1, c: 2}, autoFilter: `A1:${colLetter(head.length - 1)}${U.length + 1}`, heights: {0: 40}}, {name: '옵션 구성', rows: cfg, cols: [30, 32, 8, 9, 32], freeze: {r: 1}}], '전체 세대 목록을 엑셀로 저장했습니다.');
 }
 function elevMode() {
   const mode = S.uv.colorBy, om = opts().find(o => o.id === mode);
@@ -1993,7 +1996,7 @@ function exportElev() {
     md.legend.forEach(([label, color]) => rows.push([{v: '', s: {fill: color}}, {v: label, s: {border: false}}]));
     return {name: dLabel(d), rows, cols, heights, freeze: {r: 4, c: 1}, landscape: 1, fit: 1, paper: 8};
   });
-  saveBook('동별배치도', sheets, '동별 배치도를 엑셀로 저장했습니다.');
+  saveBook(`동별배치도_${md.om ? shortName(md.om.name) : md.label}`, sheets, '동별 배치도를 엑셀로 저장했습니다.');
 }
 /* 세대별 옵션 카드 (인쇄용): 세대마다 한 장(A3 가로). 동·호·타입 아래로 옵션마다 선택지 칸을 늘어놓고 고른 칸에 ●.
    현장에 붙이거나 들고 다니는 용도라 계약자 이름은 넣지 않는다. 옵션 배치는 단지 안에서 모든 세대가 같다 */
@@ -2083,12 +2086,12 @@ async function exportCards(dong, keys) {   // keys: 세대 비교에서 담은 �
     return {name: dLabel(d), rows, merges, heights, breaks, images, cols: Array(W).fill(13), landscape: 1, fit: 1, paper: 8, center: 1};
   });
   const one = keys && pool.length === 1 ? pool[0] : null;
-  saveBook(dong ? dLabel(dong) + '_옵션카드' : one ? `${one.d}-${one.h}_옵션카드` : keys ? '선택세대_옵션카드' : '세대별옵션카드', sheets, `${fmt(n)}세대 옵션 카드를 엑셀로 저장했습니다. 세대마다 한 장(A3 가로)으로 인쇄됩니다.`);
+  saveBook(one ? `${one.d}-${one.h}_옵션카드` : dong ? `${dLabel(dong)}_옵션카드_${n}세대` : keys ? `${nDong(pool)}선택${n}세대_옵션카드` : `전체_옵션카드_${n}세대`, sheets, `${fmt(n)}세대 옵션 카드를 저장했습니다(세대마다 A3 한 장).`);
 }
 function exportHist() {
   const gs = histGroups(), rows = [['일시', '작업', '세대', '항목', '이전', '이후', '작업자', '되돌림'].map(v => ({v, s: HS}))];
   gs.forEach(d => ((d.items || []).length ? d.items : [['', '', '', '']]).forEach(it => rows.push([{v: fmtTime(d.at), s: {h: 'center'}}, {v: d.label || '', s: {}}, {v: it[0] || '단지 설정', s: {h: 'center'}}, {v: it[1] || '', s: {}}, {v: it[2] || '', s: {}}, {v: it[3] || '', s: {}}, {v: nameOf(d.by), s: {}}, {v: d.undone ? fmtTime(d.undone) : '', s: {h: 'center'}}])));
-  saveBook('변경이력', [{name: '변경 이력', rows, cols: [16, 36, 10, 24, 22, 22, 10, 16], freeze: {r: 1}, autoFilter: `A1:H${rows.length}`}], '변경 이력을 엑셀로 저장했습니다.');
+  saveBook(`변경이력_${gs.length}건`, [{name: '변경 이력', rows, cols: [16, 36, 10, 24, 22, 22, 10, 16], freeze: {r: 1}, autoFilter: `A1:H${rows.length}`}], '변경 이력을 엑셀로 저장했습니다.');
 }
 
 /* ───────── import flow ───────── */

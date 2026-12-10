@@ -2266,6 +2266,7 @@ function vLocalInfo() {
     ${iosOldInstall() ? iosOldHTML() : ''}
     <div class="row"><button class="btn${stale && !iosOldInstall() ? ' pri' : ''}" data-act="proj-export">이 단지 백업 파일 저장</button>${Object.keys(S.projects).length > 1 || iosOldInstall() ? `<button class="btn${iosOldInstall() ? ' pri' : ''}" data-act="all-export">모든 단지 백업 (${Object.keys(S.projects).length}개, 한 파일)</button>` : ''}${li.persisted === false ? `<button class="btn" data-act="li-persist">지워지지 않게 보호 요청</button>` : ''}</div>
     <p class="hint">앱이 업데이트돼도 자료는 그대로입니다. 휴대폰을 바꾸거나, 앱(아이콘)을 지우거나, 브라우저 데이터를 지우면 사라집니다. 백업 파일에는 시공 체크와 현장 사진도 들어가고, 위 '파일에서 가져오기'로 언제든 복원됩니다 (모든 단지 백업 파일은 단지가 한꺼번에 복원됨).${li.persisted === true ? ' 저장 공간 보호: 켜짐.' : ''}</p>
+    ${window.__a2hsHTML ? window.__a2hsHTML({closed: true}) : ''}
     ${li.about ? `<p class="faint" style="font-size:12px;margin:0">${esc(li.about)}</p>` : ''}</div></section>`;
 }
 const L0 = v => v == null ? '' : colLetter(v);

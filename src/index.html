@@ -2739,9 +2739,9 @@ function vUnits() {
 }
 function cmpInit() {
   const c = S.cmp; if (c.forPid === S.pid && c.opts) return;
-  const D = dongs(); c.forPid = S.pid; c.opts = new Set(opts().map(o => o.id));
-  // 처음 들어오면 첫 동 세대 번호만 보여 주고, 고른 세대는 없음 (v1.4.17. 전에는 첫 동을 모두 담았음)
-  c.fd = new Set(D.slice(0, 1)); c.ft = new Set(); c.fmin = ''; c.fmax = '';
+  c.forPid = S.pid; c.opts = new Set(opts().map(o => o.id));
+  // 처음 들어오면 동은 전체, 고른 세대는 없음 (v1.4.17. 전에는 첫 동만 보이고 그 동을 모두 담았음)
+  c.fd = new Set(); c.ft = new Set(); c.fmin = ''; c.fmax = '';
 }
 function cmpCandidates() {
   const c = S.cmp, lo = c.fmin === '' ? -Infinity : +c.fmin, hi = c.fmax === '' ? Infinity : +c.fmax;

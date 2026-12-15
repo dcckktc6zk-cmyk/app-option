@@ -33,7 +33,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await go('#units'); await p.click('[data-act="uv-mode"][data-v="view"]').catch(() => {}); await sleep(200);
   await p.click('[data-act="uv-dong"][data-v="102"]'); await sleep(300);
   await grab('card102', '[data-act="x-card"][data-v="102"]');
-  await go('#compare'); await p.click('[data-act="cmp-fd-all"]'); await sleep(200); await p.click('[data-act="cmp-clear"]'); await sleep(200);
+  await go('#compare');
+  { const n0 = await p.evaluate(() => ({tag: document.querySelector('.cmp-top .tag').textContent, clr: document.querySelector('[data-act="cmp-clear"]').disabled, badge: (document.getElementById('cmpBadge') || {}).textContent || '', all: document.querySelector('[data-act="cmp-fd-all"]').getAttribute('aria-pressed')}));
+    if (!/^0세대/.test(n0.tag) || !n0.clr || /[1-9]/.test(n0.badge) || n0.all !== 'true') R.bad.push('세대 비교 처음 들어갔을 때 고른 세대가 있음 ' + JSON.stringify(n0)); }   // v1.4.17: 처음엔 아무 세대도 안 고르고 동은 전체
+  await p.click('[data-act="cmp-fd-all"]'); await sleep(200);
   const keys = await p.$$eval('[data-act="cmp-toggle"]', bs => bs.map(x => x.dataset.key).filter(k => k.startsWith('103-')).slice(0, 3));
   for (const k of keys) { await p.click(`[data-act="cmp-toggle"][data-key="${k}"]`); await sleep(120); }
   await grab('cmp', '[data-act="x-cmp"]');

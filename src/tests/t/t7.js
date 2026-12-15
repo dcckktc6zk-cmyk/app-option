@@ -20,7 +20,8 @@ const R = {};
   await page.click('[data-act="cond-add"]'); await page.selectOption('#cdO1', 'o6'); await page.waitForTimeout(50);
   R.condText = (await page.textContent('.cmp-top .panel .row .muted.num')).trim();
   await page.screenshot({path: 'v4_compare_cond.png', fullPage: false});
-  await page.click('[data-act="cmp-clear"]'); await page.click('[data-act="cmp-addall"]');
+  if (await page.isEnabled('[data-act="cmp-clear"]')) await page.click('[data-act="cmp-clear"]');   // v1.4.17부터 처음엔 고른 세대가 없어 꺼져 있음
+  await page.click('[data-act="cmp-addall"]');
   R.badge = await page.textContent('#cmpBadge');
   // 2) bulk flag
   await page.selectOption('#bkO', '__flag'); await page.selectOption('#bkV', 'f1'); await page.click('[data-act="bk-go"]');

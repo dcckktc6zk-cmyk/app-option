@@ -25,7 +25,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // 세대 비교에서 고른 세대만
   await p.evaluate(() => { location.hash = '#compare'; }); await sleep(500);
   await p.click('[data-act="cmp-fd-all"]'); await sleep(200);
-  await p.click('[data-act="cmp-clear"]'); await sleep(200);
+  R.cmpStart = (await p.textContent('.cmp-top .tag')).trim();   // v1.4.17: 처음엔 "0세대 선택" (전에는 첫 동이 모두 담겨 있어 비웠음)
   const keys = await p.$$eval('[data-act="cmp-toggle"]', bs => { const k = bs.map(b => b.dataset.key); return [k[0], k[5], k[k.length - 1], k[Math.floor(k.length / 2)]]; });
   for (const k of keys) { await p.click(`[data-act="cmp-toggle"][data-key="${k}"]`); await sleep(120); }
   R.selKeys = keys;

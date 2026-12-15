@@ -621,7 +621,7 @@ window.__maskDefault = true;   // 폰 분실 대비: 엑셀을 가져올 때 계
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { if (window.__localInfo) window.__localInfo.persisted = v; }); } catch (e) {}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 (() => {
-  const V = '1.4.16', B = '2026-12-15';
+  const V = '1.4.17', B = '2026-12-15';
   if (window.__localInfo) window.__localInfo.about = `앱 버전 ${V} (${B}) · 현장 업무 보조용 개인 제작 도구이며, 회사 공식 시스템이 아닙니다.`;
   try { const pv = localStorage.getItem('aptopt-ver'); if (pv && pv !== V) window.__startupNote = `새 버전(${V})으로 업데이트되었습니다. 저장된 데이터는 그대로입니다.`; localStorage.setItem('aptopt-ver', V); } catch (e) {}
   // 홈 화면에 추가하는 방법 (첫 화면·관리). 기종(UA)에 맞는 칸을 펼쳐 두고, 이미 아이콘으로 열었으면 안 보인다
@@ -3039,11 +3039,10 @@ function vUnits() {
 }
 function cmpInit() {
   const c = S.cmp; if (c.forPid === S.pid && c.opts) return;
-  const D = dongs(), U = units().list; c.forPid = S.pid; c.opts = new Set(opts().map(o => o.id));
+  const D = dongs(); c.forPid = S.pid; c.opts = new Set(opts().map(o => o.id));
+  // 처음 들어오면 첫 동 세대 번호만 보여 주고, 고른 세대는 없음 (v1.4.17. 전에는 첫 동을 모두 담았음)
   c.fd = new Set(D.slice(0, 1)); c.ft = new Set(); c.fmin = ''; c.fmax = '';
-  if (!c.sel.size) { U.filter(u => u.d === D[0]).forEach(u => c.sel.add(ukey(u))); c.autoKey = selKey(c.sel); }   // 빈 화면 대신 첫 동을 보여 줌 (직접 고른 게 아니라 탭 숫자엔 안 셈)
 }
-const selKey = s => [...s].sort().join(',');
 function cmpCandidates() {
   const c = S.cmp, lo = c.fmin === '' ? -Infinity : +c.fmin, hi = c.fmax === '' ? Infinity : +c.fmax;
   return units().list.filter(u => (!c.fd.size || c.fd.has(u.d)) && (!c.ft.size || c.ft.has(u.t)) && ((lo === -Infinity && hi === Infinity) || (/^\d+$/.test(u.h) && Math.floor(+u.h / 100) >= lo && Math.floor(+u.h / 100) <= hi)) && condOk(u));
@@ -3383,7 +3382,7 @@ function renderHead() {
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === S.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const ub = document.getElementById('undoBtn'), last = S.undo[S.undo.length - 1];
   if (ub) { ub.hidden = !S.canWrite || !S.pid; ub.disabled = !last; ub.title = last ? '되돌리기: ' + last.label + ' (Ctrl+Z)' : '되돌릴 작업이 없습니다'; }
-  const bd = document.getElementById('cmpBadge'), n = S.pid && S.cmp.forPid === S.pid && selKey(S.cmp.sel) !== S.cmp.autoKey ? S.cmp.sel.size : 0;
+  const bd = document.getElementById('cmpBadge'), n = S.pid && S.cmp.forPid === S.pid ? S.cmp.sel.size : 0;
   if (bd) { bd.hidden = !n; bd.textContent = n > 999 ? '999+' : String(n); }
   let dl = document.getElementById('unitList'); if (!dl) { dl = document.createElement('datalist'); dl.id = 'unitList'; document.body.appendChild(dl); }
   const dv = S.pid + ':' + S.ver; if (S._dlv !== dv) { S._dlv = dv; dl.innerHTML = units().list.map(u => `<option value="${esc(u.d + '-' + u.h)}">${esc([u.t, u.n].filter(Boolean).join(' · '))}</option>`).join(''); }

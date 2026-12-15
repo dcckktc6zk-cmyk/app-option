@@ -5,7 +5,7 @@
 import re, os, shutil, json, hashlib, math
 from PIL import Image, ImageDraw
 
-VERSION, BUILT = '1.4.15', '2026-12-10'
+VERSION, BUILT = '1.4.16', '2026-12-15'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, 'upload')
@@ -94,6 +94,14 @@ brand_css = """<style id="brand">
 :root{--accent:#122D43;--accent-rgb:18,45,67;--accent-ink:#00698A;--accent-soft:#E2F2FA;--on-accent:#FFFFFF;--hover:rgba(0,133,173,.07);--xi-deep:#122D43;--xi-sky:#4BBAE6;--xi-heritage:#0085AD;--xi-gray:#D8D4CD}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#4BBAE6;--accent-rgb:75,186,230;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}}
 :root[data-theme="dark"]{--accent:#4BBAE6;--accent-rgb:75,186,230;--accent-ink:#9CDDF5;--accent-soft:#103247;--on-accent:#06202E;--hover:rgba(75,186,230,.1)}
+/* 선택지 구분 색(그래프 막대·점·배치도·알약): 자이 헤리티지 블루를 첫 색으로, 나머지는 따뜻한 주황·초록·보라.
+   색약 구분(인접 ΔE ≥ 8)·밝기 범위·흰 바탕 대비 3:1을 검사해 고른 값. 글자로 쓸 때는 한 단계 진한 --kNt(옅은 바탕 위 5:1 이상) */
+:root{--k1:#0079A0;--k1s:#E0F1F7;--k1t:#006689;--k2:#B4580F;--k2s:#FBEADB;--k2t:#984A0C;--k3:#17866A;--k3s:#DDF2EA;--k3t:#0E6C55;--k4:#8A56B8;--k4s:#EFE6F8;--k4t:#74449F;--base-bar:#CBD3DC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--k1:#36A2CF;--k1s:#11303F;--k1t:#7CCBEA;--k2:#DB8641;--k2s:#3E2814;--k2t:#F0A86A;--k3:#35B086;--k3s:#0F3A2E;--k3t:#6CD3AE;--k4:#A283DC;--k4s:#30264D;--k4t:#C3A9EE;--base-bar:#3A4857}}
+:root[data-theme="dark"]{--k1:#36A2CF;--k1s:#11303F;--k1t:#7CCBEA;--k2:#DB8641;--k2s:#3E2814;--k2t:#F0A86A;--k3:#35B086;--k3s:#0F3A2E;--k3t:#6CD3AE;--k4:#A283DC;--k4s:#30264D;--k4t:#C3A9EE;--base-bar:#3A4857}
+.k1,.cell.k1{color:var(--k1t)} .k2,.cell.k2{color:var(--k2t)} .k3,.cell.k3{color:var(--k3t)} .k4,.cell.k4{color:var(--k4t)}
+/* 고른 칩: 남색 테두리가 여러 개 모이면 무거워 보여, 글자와 같은 청록 테두리로 */
+.chip[aria-pressed="true"]{border-color:var(--accent-ink)}
 .bar{top:0;padding-top:env(safe-area-inset-top,0px);background:var(--xi-deep);border-bottom:0;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 /* 아이폰 상태 표시줄(시간·배터리) 자리: 머리글과 같은 남색. 밝은 띠가 남아 있으면 iOS가 그 띠를 남색 머리글 위로 번지게 그려 하얀 잔상처럼 보였음 */
 body::before{background:var(--xi-deep)}
